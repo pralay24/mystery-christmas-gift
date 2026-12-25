@@ -1,17 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Gift, Sparkles, Stars } from "lucide-react";
+import { Download, Film, Gift, Image as ImageIcon, Sparkles, Stars } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { fadeUpVariant } from "@/lib/animations";
-import { scrollToSection } from "@/lib/utils";
+import { cn, scrollToSection } from "@/lib/utils";
 
 interface SantaMessageProps {
   onActionClick?: () => void;
 }
 
 export function SantaMessage({ onActionClick }: SantaMessageProps) {
+  const [viewMode, setViewMode] = useState<"video" | "portrait">("video");
+
   const jump = (target: string) => {
     onActionClick?.();
     scrollToSection(target);
@@ -22,96 +25,151 @@ export function SantaMessage({ onActionClick }: SantaMessageProps) {
       id="santa"
       className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#060A15] via-[#090F20] to-[#060A15] py-20 sm:py-28"
     >
-      {/* Subtle warm golden + crimson ambient backlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/4 h-[520px] w-[520px] -translate-x-1/4 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.14),rgba(158,30,36,0.12)_48%,transparent_72%)] blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:gap-14 sm:px-8 lg:grid-cols-12">
-        {/* 3D Santa Portrait Card */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <motion.div
           variants={fadeUpVariant}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: "some" }}
-          className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-[36px] bg-[radial-gradient(circle_at_50%_55%,rgba(245,199,107,0.22),transparent_68%)] blur-2xl"
-          />
-
-          <div className="group relative overflow-hidden rounded-[28px] border border-[#F5C76B]/40 bg-[#070D1B] shadow-[0_32px_90px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,244,214,0.18)]">
-            <div className="relative aspect-square w-full overflow-hidden">
-              <Image
-                src="/images/santa-3d.jpg"
-                alt="3D render of Santa Claus holding a glowing red and gold mystery Christmas gift box"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                priority={false}
-              />
-              {/* Soft edge vignette blending seamlessly into the midnight canvas */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050810]/78 via-transparent to-[#050810]/16"
-              />
-            </div>
-
-            <div className="relative z-10 flex items-center justify-between gap-3 border-t border-[#F5C76B]/22 bg-[#060A16]/94 px-5 py-3.5 backdrop-blur-md">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFE5A0]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F5C76B]" aria-hidden="true" />
-                From Santa&apos;s Workshop
-              </span>
-              <span className="text-xs font-medium text-[#CBD5E1]">
-                3D Keepsake Edition
-              </span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Dedicated Foreground Editorial Copy */}
-        <motion.div
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-          className="relative z-10 text-center lg:col-span-7 lg:text-left"
+          className="mx-auto max-w-2xl text-center"
         >
           <p className="text-gold-shadow font-script text-[clamp(1.85rem,3.6vw,2.6rem)] leading-tight text-[#FFE29A]">
             A Special Note From Santa
           </p>
-
           <h2 className="text-safe-shadow mt-2 font-serif text-[clamp(2rem,4.6vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#F8FAFC]">
-            Every Gift Carries A Little Piece Of{" "}
-            <span className="text-[#FFE094]">Warmth.</span>
+            Santa&apos;s Gift Delivery{" "}
+            <span className="text-[#FFE094]">Film.</span>
           </h2>
-
-          <p className="text-safe-shadow mx-auto mt-5 max-w-xl text-[clamp(0.96rem,1.5vw,1.08rem)] leading-relaxed text-[#E2E8F0] lg:mx-0">
-            The best presents are never just ribbon and paper — they are the
-            kind thoughts, quiet laughter, and wishes we leave behind for the
-            people we care about.
+          <p className="mt-4 text-[clamp(0.95rem,1.45vw,1.06rem)] leading-relaxed text-[#E2E8F0]">
+            Watch Santa deliver the four glowing mystery gifts with falling snow
+            and our holiday chime soundtrack — or view the full 3D keepsake
+            portrait.
           </p>
 
-          <p className="mx-auto mt-3.5 max-w-xl text-[clamp(0.92rem,1.4vw,1rem)] leading-relaxed text-[#CBD5E1] lg:mx-0">
-            Before the snow settles tonight, leave your own note on the shared
-            Christmas Wish Wall below — everyone who visits this page can read
-            it and send a heart your way.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-            <Button variant="primary" size="lg" onClick={() => jump("wishes")}>
-              <Stars className="h-4 w-4" aria-hidden="true" />
-              Hang Your Wish
-            </Button>
-
-            <Button variant="secondary" size="lg" onClick={() => jump("collection")}>
-              <Gift className="h-4 w-4 text-[#FFE094]" aria-hidden="true" />
-              Open More Gifts
-            </Button>
+          {/* Toggle tabs */}
+          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-white/18 bg-[#060B18]/88 p-1.5 backdrop-blur-md">
+            <button
+              type="button"
+              onClick={() => {
+                onActionClick?.();
+                setViewMode("video");
+              }}
+              aria-pressed={viewMode === "video"}
+              className={cn(
+                "inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]",
+                viewMode === "video"
+                  ? "bg-gradient-to-b from-[#FFE094] to-[#C8963E] text-[#140C02]"
+                  : "text-[#E2E8F0] hover:text-[#FFE5A0]"
+              )}
+            >
+              <Film className="h-3.5 w-3.5" aria-hidden="true" />
+              Delivery Video
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onActionClick?.();
+                setViewMode("portrait");
+              }}
+              aria-pressed={viewMode === "portrait"}
+              className={cn(
+                "inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]",
+                viewMode === "portrait"
+                  ? "bg-gradient-to-b from-[#FFE094] to-[#C8963E] text-[#140C02]"
+                  : "text-[#E2E8F0] hover:text-[#FFE5A0]"
+              )}
+            >
+              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              3D Portrait
+            </button>
           </div>
         </motion.div>
+
+        {/* Media showcase */}
+        <div className="mt-9 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="relative mx-auto w-full lg:col-span-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-[36px] bg-[radial-gradient(circle_at_50%_55%,rgba(245,199,107,0.2),transparent_68%)] blur-2xl"
+            />
+            <div className="relative overflow-hidden rounded-[26px] border border-[#F5C76B]/42 bg-[#060B18] shadow-[0_32px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,244,214,0.16)]">
+              {viewMode === "video" ? (
+                <div className="relative aspect-video w-full bg-[#050810]">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/images/santa-video-poster.jpg"
+                    className="h-full w-full object-cover"
+                    aria-label="Santa Claus distributing four mystery Christmas gifts video"
+                  >
+                    <source src="/videos/santa-gifts.mp4" type="video/mp4" />
+                    Your browser does not support HTML5 video playback.
+                  </video>
+                </div>
+              ) : (
+                <div className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden">
+                  <Image
+                    src="/images/santa-3d.jpg"
+                    alt="3D render of Santa Claus holding a glowing red and gold mystery Christmas gift box"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 540px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5C76B]/22 bg-[#050810]/94 px-5 py-3.5 text-xs">
+                <span className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.12em] text-[#FFE5A0]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#F5C76B]" aria-hidden="true" />
+                  {viewMode === "video" ? "14.5s HD Video · With Music" : "From Santa's Workshop"}
+                </span>
+                <a
+                  href="/videos/santa-gifts.mp4"
+                  download="santa-mystery-gifts.mp4"
+                  onClick={() => onActionClick?.()}
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#F5C76B]/45 bg-[#F5C76B]/14 px-3.5 py-1 font-medium text-[#FFF0C2] transition-colors hover:bg-[#F5C76B]/26 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  Download MP4
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Editorial copy column */}
+          <div className="text-center lg:col-span-4 lg:text-left">
+            <h3 className="text-safe-shadow font-serif text-[clamp(1.6rem,3.2vw,2.2rem)] font-medium leading-snug text-[#F8FAFC]">
+              Every Gift Carries A Little Piece Of{" "}
+              <span className="text-[#FFE094]">Warmth.</span>
+            </h3>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#E2E8F0]">
+              The best presents are never just ribbon and paper — they are the
+              kind thoughts, quiet laughter, and wishes we leave behind for the
+              people we care about.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+              Share this video with someone special, or hang your own wish on
+              the live shared Christmas Wish Wall below.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <Button variant="primary" size="md" onClick={() => jump("wishes")}>
+                <Stars className="h-4 w-4" aria-hidden="true" />
+                Hang Your Wish
+              </Button>
+              <Button variant="secondary" size="md" onClick={() => jump("collection")}>
+                <Gift className="h-4 w-4 text-[#FFE094]" aria-hidden="true" />
+                Open Gifts
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
