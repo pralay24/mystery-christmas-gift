@@ -17,10 +17,10 @@ import { cn, formatRelativeDate } from "@/lib/utils";
 import { fadeUpVariant, LUXE_EASE } from "@/lib/animations";
 
 const TONE_STYLES: Record<WishItem["tone"], string> = {
-  gold: "from-[#F5C76B]/14 to-transparent border-[#F5C76B]/28",
-  ruby: "from-[#C62828]/16 to-transparent border-[#E57373]/24",
-  emerald: "from-[#123B32]/40 to-transparent border-[#6EE0B2]/22",
-  midnight: "from-[#1E3A6D]/30 to-transparent border-[#9CC4FF]/22",
+  gold: "from-[#221807] to-[#0A1020] border-[#F5C76B]/38",
+  ruby: "from-[#2B0C12] to-[#0A1020] border-[#FCA5A5]/34",
+  emerald: "from-[#0B2820] to-[#0A1020] border-[#6EE7B7]/32",
+  midnight: "from-[#0E2044] to-[#0A1020] border-[#93C5FD]/32",
 };
 
 interface WishWallProps {
@@ -66,7 +66,6 @@ export function WishWall({
     setSubmitting(true);
     onInteractionSound?.();
 
-    // Gentle sparkle dispatch feel
     await new Promise((r) => window.setTimeout(r, 420));
 
     try {
@@ -112,7 +111,7 @@ export function WishWall({
   return (
     <section
       id="wishes"
-      className="relative overflow-hidden border-t border-white/[0.06] bg-gradient-to-b from-[#060A15] via-[#090F20] to-[#060A15] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#060A15] via-[#090F20] to-[#060A15] py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
@@ -123,7 +122,7 @@ export function WishWall({
         className="pointer-events-none absolute bottom-10 left-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(104,27,43,0.18),transparent_70%)] blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <motion.div
           variants={fadeUpVariant}
           initial="hidden"
@@ -131,13 +130,13 @@ export function WishWall({
           viewport={{ once: true, amount: "some" }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="font-script text-3xl text-[#F5C76B] sm:text-4xl">
+          <p className="text-gold-shadow font-script text-[clamp(1.8rem,3.4vw,2.5rem)] leading-tight text-[#FFE29A]">
             Leave A Star Behind
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h2 className="text-safe-shadow mt-2 font-serif text-[clamp(1.95rem,4.2vw,3.15rem)] font-medium leading-[1.12] tracking-tight text-[#F8FAFC]">
             Christmas Wish Wall
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A9B2C3] sm:text-base">
+          <p className="mt-4 text-[clamp(0.92rem,1.4vw,1.02rem)] leading-relaxed text-[#D8E0EE]">
             Write a hope, a thank-you note, or a quiet blessing. Your wishes
             stay saved in this browser for your return beneath the snow.
           </p>
@@ -152,32 +151,32 @@ export function WishWall({
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: "some" }}
-            className="rounded-3xl border border-[#F5C76B]/22 bg-white/[0.04] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-8 lg:col-span-5"
+            className="rounded-3xl border border-[#F5C76B]/30 bg-[#080E1E]/92 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-8 lg:col-span-5"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-serif text-xl font-medium text-[#F8FAFC]">
                 Hang Your Wish
               </h3>
               <button
                 type="button"
                 onClick={handleInspire}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/30 bg-[#F5C76B]/10 px-3 py-1.5 text-[11px] font-medium text-[#FFE6A8] transition-colors hover:bg-[#F5C76B]/18 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/45 bg-[#F5C76B]/14 px-3.5 py-1.5 text-xs font-medium text-[#FFF0C2] transition-colors hover:bg-[#F5C76B]/24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
               >
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Inspire me
               </button>
             </div>
 
             <div className="mt-6 space-y-5">
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="wish-name"
-                    className="text-xs font-medium uppercase tracking-[0.12em] text-[#CBD5E1]"
+                    className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E2E8F0]"
                   >
                     Your Name
                   </label>
-                  <span className="text-[11px] text-[#A9B2C3]">
+                  <span className="text-xs text-[#CBD5E1]">
                     {name.length}/{WISH_NAME_MAX}
                   </span>
                 </div>
@@ -194,29 +193,29 @@ export function WishWall({
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "wish-name-error" : undefined}
                   className={cn(
-                    "mt-2 w-full rounded-xl border bg-[#060B18]/80 px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:border-[#F5C76B] focus:outline-none focus:ring-1 focus:ring-[#F5C76B]",
-                    errors.name ? "border-[#F87171]/70" : "border-white/14"
+                    "mt-2 w-full rounded-xl border bg-[#050814] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors focus:border-[#F5C76B] focus:outline-none focus:ring-1 focus:ring-[#F5C76B]",
+                    errors.name ? "border-[#FCA5A5]" : "border-white/20"
                   )}
                 />
                 {errors.name && (
-                  <p id="wish-name-error" className="mt-1.5 text-xs text-[#FCA5A5]">
+                  <p id="wish-name-error" className="mt-1.5 text-xs font-medium text-[#FECACA]">
                     {errors.name}
                   </p>
                 )}
               </div>
 
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="wish-message"
-                    className="text-xs font-medium uppercase tracking-[0.12em] text-[#CBD5E1]"
+                    className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E2E8F0]"
                   >
                     Your Christmas Wish
                   </label>
                   <span
                     className={cn(
-                      "text-[11px]",
-                      remaining < 24 ? "text-[#F5C76B]" : "text-[#A9B2C3]"
+                      "text-xs",
+                      remaining < 24 ? "font-semibold text-[#FFE094]" : "text-[#CBD5E1]"
                     )}
                   >
                     {message.length}/{WISH_MESSAGE_MAX}
@@ -237,12 +236,12 @@ export function WishWall({
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "wish-message-error" : undefined}
                   className={cn(
-                    "mt-2 w-full resize-none rounded-xl border bg-[#060B18]/80 px-4 py-3 text-sm leading-relaxed text-[#F8FAFC] placeholder:text-[#64748B] transition-colors focus:border-[#F5C76B] focus:outline-none focus:ring-1 focus:ring-[#F5C76B]",
-                    errors.message ? "border-[#F87171]/70" : "border-white/14"
+                    "mt-2 w-full resize-none rounded-xl border bg-[#050814] px-4 py-3 text-sm leading-relaxed text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors focus:border-[#F5C76B] focus:outline-none focus:ring-1 focus:ring-[#F5C76B]",
+                    errors.message ? "border-[#FCA5A5]" : "border-white/20"
                   )}
                 />
                 {errors.message && (
-                  <p id="wish-message-error" className="mt-1.5 text-xs text-[#FCA5A5]">
+                  <p id="wish-message-error" className="mt-1.5 text-xs font-medium text-[#FECACA]">
                     {errors.message}
                   </p>
                 )}
@@ -268,7 +267,7 @@ export function WishWall({
                 )}
               </Button>
 
-              <p className="text-center text-[11px] text-[#8E99AD]">
+              <p className="text-center text-xs text-[#CBD5E1]">
                 Saved locally on your device · No sign-in required
               </p>
             </div>
@@ -277,7 +276,7 @@ export function WishWall({
           {/* Wish Cards Area */}
           <div className="lg:col-span-7">
             <div className="mb-4 flex items-center justify-between px-1">
-              <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#CBD5E1]">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E2E8F0]">
                 {wishes.length === 0
                   ? "Awaiting the first star"
                   : `${wishes.length} ${wishes.length === 1 ? "Wish" : "Wishes"} Shimmering`}
@@ -289,27 +288,23 @@ export function WishWall({
                 {[0, 1].map((n) => (
                   <div
                     key={n}
-                    className="h-40 animate-pulse rounded-2xl border border-white/10 bg-white/[0.03]"
+                    className="h-40 animate-pulse rounded-2xl border border-white/14 bg-[#0B1122]"
                   />
                 ))}
               </div>
             ) : wishes.length === 0 ? (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex min-h-[340px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#F5C76B]/28 bg-white/[0.025] px-6 py-12 text-center backdrop-blur-md"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#F5C76B]/35 bg-[#F5C76B]/10 text-[#F5C76B] shadow-[0_0_32px_rgba(245,199,107,0.18)]">
+              <div className="flex min-h-[340px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#F5C76B]/38 bg-[#080E1E]/88 px-6 py-12 text-center backdrop-blur-md">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#F5C76B]/45 bg-[#F5C76B]/14 text-[#FFE094] shadow-[0_0_32px_rgba(245,199,107,0.18)]">
                   <Stars className="h-7 w-7" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 font-serif text-2xl font-medium text-[#F8FAFC]">
+                <h3 className="mt-5 font-serif text-[clamp(1.35rem,3vw,1.65rem)] font-medium text-[#F8FAFC]">
                   The Sky Is Waiting For Your Wish
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#A9B2C3]">
+                <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-[#D5DCE8]">
                   Be the first to hang a golden wish on the wall. Every memory
                   you leave glows right here whenever you come back.
                 </p>
-              </motion.div>
+              </div>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <AnimatePresence initial={false}>
@@ -317,27 +312,27 @@ export function WishWall({
                     <motion.article
                       key={wish.id}
                       layout
-                      initial={{ opacity: 0, y: 18, scale: 0.95 }}
+                      initial={{ opacity: 0, y: 14, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.92 }}
-                      transition={{ duration: 0.45, ease: LUXE_EASE }}
+                      exit={{ opacity: 0, scale: 0.94 }}
+                      transition={{ duration: 0.35, ease: LUXE_EASE }}
                       className={cn(
-                        "relative flex flex-col justify-between rounded-2xl border bg-gradient-to-br p-5 backdrop-blur-xl transition-shadow",
+                        "relative flex flex-col justify-between rounded-2xl border bg-gradient-to-br p-5 transition-shadow",
                         TONE_STYLES[wish.tone],
                         justSubmittedId === wish.id &&
-                          "ring-1 ring-[#F5C76B] shadow-[0_0_30px_rgba(245,199,107,0.28)]"
+                          "ring-2 ring-[#F5C76B] shadow-[0_0_30px_rgba(245,199,107,0.28)]"
                       )}
                     >
-                      <p className="text-sm leading-relaxed text-[#F1F5F9]">
+                      <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-[#F8FAFC]">
                         &ldquo;{wish.message}&rdquo;
                       </p>
 
-                      <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/10 pt-3.5">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/14 pt-3.5">
                         <div className="min-w-0">
-                          <p className="truncate font-serif text-sm font-medium text-[#F5C76B]">
+                          <p className="break-words font-serif text-sm font-medium text-[#FFE094]">
                             {wish.name}
                           </p>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-xs text-[#CBD5E1]">
                             {formatRelativeDate(wish.createdAt)}
                           </p>
                         </div>
@@ -349,15 +344,15 @@ export function WishWall({
                             aria-label={wish.heartedByMe ? "Unlike wish" : "Heart wish"}
                             aria-pressed={Boolean(wish.heartedByMe)}
                             className={cn(
-                              "inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]",
+                              "inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]",
                               wish.heartedByMe
-                                ? "border-[#E57373]/50 bg-[#C62828]/25 text-[#FECACA]"
-                                : "border-white/12 bg-white/[0.04] text-[#CBD5E1] hover:border-[#F5C76B]/40 hover:text-[#FFE8B0]"
+                                ? "border-[#FCA5A5]/60 bg-[#991B1B]/65 text-white"
+                                : "border-white/20 bg-white/[0.06] text-[#E2E8F0] hover:border-[#F5C76B]/55 hover:text-[#FFE8B0]"
                             )}
                           >
                             <Heart
                               className={cn(
-                                "h-3 w-3",
+                                "h-3.5 w-3.5",
                                 wish.heartedByMe && "fill-current"
                               )}
                               aria-hidden="true"
@@ -369,9 +364,9 @@ export function WishWall({
                             type="button"
                             onClick={() => handleRemove(wish.id)}
                             aria-label={`Remove wish from ${wish.name}`}
-                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[#94A3B8] transition-colors hover:border-[#F87171]/50 hover:text-[#FCA5A5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                            className="inline-flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/[0.05] text-[#E2E8F0] transition-colors hover:border-[#FCA5A5]/65 hover:text-[#FECACA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
                           >
-                            <Trash2 className="h-3 w-3" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>

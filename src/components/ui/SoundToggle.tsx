@@ -14,21 +14,25 @@ export function SoundToggle({ enabled, onToggle, className }: SoundToggleProps) 
     <button
       type="button"
       onClick={onToggle}
-      aria-label={enabled ? "Mute Christmas ambience and sound effects" : "Enable Christmas ambience and sound effects"}
+      aria-label={
+        enabled
+          ? "Mute Christmas ambience and sound effects"
+          : "Enable Christmas ambience and sound effects"
+      }
       aria-pressed={enabled}
       title={enabled ? "Sound On" : "Sound Off"}
       className={cn(
-        "group relative inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium tracking-wide backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] cursor-pointer",
+        "group relative inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium tracking-wide backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] cursor-pointer",
         enabled
-          ? "border-[#F5C76B]/55 bg-[#F5C76B]/12 text-[#FFE8B3] shadow-[0_0_20px_rgba(245,199,107,0.18)]"
-          : "border-white/15 bg-white/[0.05] text-[#CBD5E1] hover:border-white/30 hover:text-white",
+          ? "border-[#F5C76B]/65 bg-[#1B1508]/88 text-[#FFF0C2] shadow-[0_0_20px_rgba(245,199,107,0.2)]"
+          : "border-white/22 bg-[#060B18]/82 text-[#F1F5F9] hover:border-[#F5C76B]/55 hover:text-[#FFE9B3]",
         className
       )}
     >
       {enabled ? (
-        <Volume2 className="h-3.5 w-3.5 text-[#F5C76B]" aria-hidden="true" />
+        <Volume2 className="h-3.5 w-3.5 text-[#FFE094]" aria-hidden="true" />
       ) : (
-        <VolumeX className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+        <VolumeX className="h-3.5 w-3.5 text-[#CBD5E1]" aria-hidden="true" />
       )}
       <span className="hidden sm:inline">{enabled ? "Sound On" : "Sound Off"}</span>
       {enabled && (

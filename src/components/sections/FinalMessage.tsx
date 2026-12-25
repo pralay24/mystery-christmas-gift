@@ -63,16 +63,16 @@ export function FinalMessage({ onBackToTop }: { onBackToTop?: () => void }) {
     <section
       id="finale"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/[0.06] bg-gradient-to-b from-[#050810] via-[#070E1B] to-[#04060D] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#050810] via-[#070E1B] to-[#04060D] py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/4 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.12),rgba(18,59,50,0.14)_45%,transparent_72%)] blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
-        {/* Glowing 3D Christmas Tree */}
-        <div className="relative h-[400px] w-full sm:h-[480px] lg:col-span-6 lg:h-[540px]">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
+        {/* Glowing 3D Christmas Tree in its own clean layout column */}
+        <div className="relative h-[360px] w-full sm:h-[460px] lg:col-span-6 lg:h-[520px]">
           {inView && webglOk ? (
             <ChristmasTreeScene isMobile={isMobile} />
           ) : (
@@ -80,32 +80,30 @@ export function FinalMessage({ onBackToTop }: { onBackToTop?: () => void }) {
           )}
         </div>
 
-        {/* Final Message */}
+        {/* Dedicated Foreground Text Layer */}
         <motion.div
           variants={fadeUpVariant}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: "some" }}
-          className="text-center lg:col-span-6 lg:text-left"
+          className="relative z-10 text-center lg:col-span-6 lg:text-left"
         >
-          <p className="inline-flex items-center gap-2 font-script text-3xl text-[#F5C76B] sm:text-4xl">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          <p className="text-gold-shadow inline-flex items-center gap-2 font-script text-[clamp(1.85rem,3.6vw,2.5rem)] leading-tight text-[#FFE29A]">
+            <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
             With Love & Light
           </p>
 
-          <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[54px]">
+          <h2 className="text-safe-shadow mt-3 font-serif text-[clamp(2.1rem,4.8vw,3.4rem)] font-medium leading-[1.1] tracking-tight text-[#F8FAFC]">
             May Your Christmas Be Filled With{" "}
-            <span className="bg-gradient-to-r from-[#FFF0C2] via-[#F5C76B] to-[#D6AD64] bg-clip-text text-transparent">
-              Magic.
-            </span>
+            <span className="text-[#FFE094]">Magic.</span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#CBD5E1] lg:mx-0">
+          <p className="text-safe-shadow mx-auto mt-5 max-w-lg text-[clamp(0.96rem,1.5vw,1.08rem)] leading-relaxed text-[#E2E8F0] lg:mx-0">
             Sometimes the best gifts aren&apos;t wrapped in boxes. They&apos;re
             wrapped in love, happiness, and unforgettable memories.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
             <Button
               variant="secondary"
               size="lg"
@@ -114,7 +112,7 @@ export function FinalMessage({ onBackToTop }: { onBackToTop?: () => void }) {
                 scrollToSection("hero");
               }}
             >
-              <ArrowUp className="h-4 w-4 text-[#F5C76B]" aria-hidden="true" />
+              <ArrowUp className="h-4 w-4 text-[#FFE094]" aria-hidden="true" />
               Back To Top
             </Button>
 

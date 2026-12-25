@@ -36,7 +36,7 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#050810]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#050810]"
     >
       {/* Layered winter night sky background */}
       <div
@@ -48,7 +48,7 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(18,59,50,0.22),transparent_42%)]"
       />
 
-      {/* Full-screen 3D Canvas layer */}
+      {/* Full-screen 3D Canvas layer (behind UI text, keeps pointer parallax active) */}
       <div className="absolute inset-0 z-0">
         <HeroSceneCanvas
           isMobile={isMobile}
@@ -58,41 +58,42 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
         />
       </div>
 
-      {/* Subtle legibility gradient scrim on left side */}
+      {/* Strong legibility gradient scrims so text always reads crisply over snow & lights */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#050810]/88 via-[#050810]/48 to-transparent max-md:bg-gradient-to-t max-md:from-[#050810]/94 max-md:via-[#050810]/45 max-md:to-[#050810]/40"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#050810]/94 via-[#050810]/70 to-[#050810]/10 max-md:bg-gradient-to-t max-md:from-[#050810]/98 max-md:via-[#050810]/68 max-md:to-[#050810]/40"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-t from-[#050810] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-t from-[#050810] to-transparent"
       />
 
-      {/* Foreground Hero Copy */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pt-28 pb-20 sm:px-8 md:justify-center md:py-28">
+      {/* Spacer keeping copy balanced under the fixed Navbar */}
+      <div className="h-20 shrink-0" aria-hidden="true" />
+
+      {/* Dedicated Foreground Hero Copy Layer */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 py-8 sm:px-8 md:justify-center md:py-16">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.9, delay: 0.08, ease: LUXE_EASE }}
+          initial={{ y: 16 }}
+          animate={ready ? { y: 0 } : { y: 16 }}
+          transition={{ duration: 0.75, ease: LUXE_EASE }}
           className="max-w-xl"
         >
-          <p className="font-script text-3xl text-[#F5C76B] sm:text-4xl">
+          <p className="text-gold-shadow font-script text-[clamp(1.85rem,3.6vw,2.5rem)] leading-tight text-[#FFE29A]">
             Season of Wonder
           </p>
 
-          <h1 className="mt-2 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl">
+          <h1 className="text-safe-shadow mt-2 font-serif text-[clamp(2.25rem,5.2vw,4rem)] font-medium leading-[1.08] tracking-tight text-[#F8FAFC]">
             Christmas Is Better When It&apos;s A{" "}
-            <span className="bg-gradient-to-r from-[#FFF0C2] via-[#F5C76B] to-[#D6AD64] bg-clip-text text-transparent">
-              Surprise.
-            </span>
+            <span className="text-[#FFE094]">Surprise.</span>
           </h1>
 
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[#CBD5E1] sm:text-[17px]">
+          <p className="text-safe-shadow mt-5 max-w-md text-[clamp(0.95rem,1.4vw,1.08rem)] leading-relaxed text-[#E2E8F0]">
             Every box holds a little magic. Choose your gift and discover
             what&apos;s waiting inside.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Button
               variant="primary"
               size="lg"
@@ -106,26 +107,25 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
             </Button>
 
             <Button variant="secondary" size="lg" onClick={handleExploreMagic}>
-              <Sparkles className="h-4 w-4 text-[#F5C76B]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 text-[#FFE094]" aria-hidden="true" />
               Explore The Magic
             </Button>
           </div>
         </motion.div>
       </div>
 
-      {/* Scroll cue */}
-      <motion.button
-        type="button"
-        onClick={() => scrollToSection("collection")}
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 0.8 } : { opacity: 0 }}
-        transition={{ delay: 0.7, duration: 0.8 }}
-        aria-label="Scroll to mystery gifts"
-        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 cursor-pointer flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#CBD5E1] transition-colors hover:text-[#F5C76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] rounded-full px-3 py-1"
-      >
-        <span>Scroll</span>
-        <ChevronDown className="h-4 w-4 animate-bounce text-[#F5C76B]" aria-hidden="true" />
-      </motion.button>
+      {/* Scroll cue in normal flex flow — NEVER overlaps CTA buttons */}
+      <div className="relative z-10 flex w-full justify-center pb-6 pt-2">
+        <button
+          type="button"
+          onClick={() => scrollToSection("collection")}
+          aria-label="Scroll to mystery gifts"
+          className="inline-flex cursor-pointer flex-col items-center gap-1 rounded-full border border-white/15 bg-[#050810]/72 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#E2E8F0] backdrop-blur-md transition-colors hover:border-[#F5C76B]/60 hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+        >
+          <span>Scroll</span>
+          <ChevronDown className="h-4 w-4 text-[#FFE094]" aria-hidden="true" />
+        </button>
+      </div>
     </section>
   );
 }

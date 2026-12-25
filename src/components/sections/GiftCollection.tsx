@@ -22,8 +22,8 @@ const CollectionSceneCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-[#D6AD64]">
+      <div className="flex h-full w-full items-center justify-center px-4 text-center">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5C76B]/30 bg-[#050810]/85 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FFE5A0]">
           <Sparkles className="h-4 w-4 animate-spin" aria-hidden="true" />
           Preparing your gifts...
         </div>
@@ -83,14 +83,13 @@ export function GiftCollection({
       style={{ background: theme.sectionBackdrop }}
       className="relative overflow-hidden py-20 transition-all duration-1000 sm:py-28"
     >
-      {/* Dynamic atmosphere glow halo */}
       <div
         aria-hidden="true"
         style={{ background: theme.stageGradient }}
         className="pointer-events-none absolute inset-0 opacity-45 transition-all duration-1000"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <motion.div
           variants={fadeUpVariant}
           initial="hidden"
@@ -98,19 +97,20 @@ export function GiftCollection({
           viewport={{ once: true, amount: "some" }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="font-script text-3xl text-[#F5C76B] sm:text-4xl">
+          <p className="text-gold-shadow font-script text-[clamp(1.8rem,3.4vw,2.5rem)] leading-tight text-[#FFE29A]">
             Four Unique Worlds
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h2 className="text-safe-shadow mt-2 font-serif text-[clamp(1.95rem,4.2vw,3.15rem)] font-medium leading-[1.12] tracking-tight text-[#F8FAFC]">
             The Mystery Gift Collection
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A9B2C3] sm:text-base">
-            Each present hides its own 3D opening choreography, atmosphere,
-            emerging keepsake, particle storm, and custom reveal experience.
+          <p className="mt-4 text-[clamp(0.92rem,1.4vw,1.02rem)] leading-relaxed text-[#D8E0EE]">
+            Every box has its own 3D opening animation, atmosphere, emerging
+            keepsake, particles, and custom reveal screen. Tap any 3D present
+            or select a card below to unwrap it.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-[#CBD5E1] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-[#060B18]/82 px-4 py-2 text-xs font-medium text-[#F1F5F9] backdrop-blur-md">
               <span className="flex items-center gap-1.5" aria-hidden="true">
                 {MYSTERY_GIFTS.map((g) => (
                   <span
@@ -124,7 +124,7 @@ export function GiftCollection({
                         : undefined
                     }
                     className={`h-2 w-2 rotate-45 transition-all duration-300 ${
-                      openedGiftIds.includes(g.id) ? "" : "bg-white/20"
+                      openedGiftIds.includes(g.id) ? "" : "bg-white/30"
                     }`}
                   />
                 ))}
@@ -139,7 +139,7 @@ export function GiftCollection({
                 type="button"
                 disabled={Boolean(openingGiftId)}
                 onClick={onResetCamera}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/35 bg-[#F5C76B]/10 px-4 py-2 text-xs font-medium text-[#FFE8B0] transition-colors hover:bg-[#F5C76B]/18 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/55 bg-[#0C1322]/90 px-4 py-2 text-xs font-medium text-[#FFE8B0] transition-colors hover:bg-[#162138] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
               >
                 <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                 Wide View
@@ -150,7 +150,7 @@ export function GiftCollection({
               <button
                 type="button"
                 onClick={onResetAllGifts}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-[#0A1020]/88 px-4 py-2 text-xs font-medium text-[#F1F5F9] transition-colors hover:border-[#F5C76B]/60 hover:text-[#FFE9B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Re-wrap All
@@ -165,52 +165,55 @@ export function GiftCollection({
             background: theme.stageGradient,
             borderColor: theme.stageBorder,
           }}
-          className="relative mt-10 h-[430px] w-full overflow-hidden rounded-[28px] border shadow-[0_32px_90px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,244,214,0.12)] transition-all duration-1000 sm:h-[500px] lg:h-[550px]"
+          className="relative mt-9 flex flex-col overflow-hidden rounded-[26px] border shadow-[0_32px_90px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,244,214,0.12)] transition-all duration-1000"
         >
-          <GiftOpeningStatus gift={openingGift} />
+          <div className="relative h-[390px] w-full sm:h-[460px] lg:h-[510px]">
+            <GiftOpeningStatus gift={openingGift} />
 
-          <div className="pointer-events-none absolute right-5 bottom-4 left-5 z-10 flex items-center justify-between text-[11px] tracking-[0.12em] text-[#CBD5E1]/90 uppercase">
-            <span>
+            {inView ? (
+              <CollectionSceneCanvas
+                isMobile={isMobile}
+                reducedMotion={reducedMotion}
+                hoveredGiftId={hoveredGiftId}
+                focusedGiftId={focusedGiftId}
+                openedGiftIds={openedGiftIds}
+                burstCounters={burstCounters}
+                onHoverGift={onHoverGift}
+                onSelectGift={onSelectGift}
+                fallback={
+                  <FallbackGiftStage
+                    openedGiftIds={openedGiftIds}
+                    onSelectGift={onSelectGift}
+                  />
+                }
+              />
+            ) : (
+              <FallbackGiftStage
+                openedGiftIds={openedGiftIds}
+                onSelectGift={onSelectGift}
+              />
+            )}
+          </div>
+
+          {/* Dedicated opaque footer strip below the WebGL viewport — ZERO overlap with 3D gifts! */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 bg-[#050810]/92 px-4 py-3 text-xs backdrop-blur-md sm:px-6">
+            <span className="font-medium text-[#F1F5F9]">
               {activeHintGift
-                ? `${activeHintGift.number} · ${activeHintGift.title}`
-                : "Click any gift box to unwrap"}
+                ? `Gift ${activeHintGift.number}: ${activeHintGift.title}`
+                : "Tip: Click any 3D box above or pick a card below to unwrap"}
             </span>
             <span
-              className="hidden sm:inline"
+              className="font-medium"
               style={{ color: theme.statusText }}
             >
               {activeHintGift
                 ? `${activeHintGift.moodLabel} · ${activeHintGift.experience.animationBadge}`
-                : "Interactive 3D Stage"}
+                : "4 Unique Opening Animations"}
             </span>
           </div>
-
-          {inView ? (
-            <CollectionSceneCanvas
-              isMobile={isMobile}
-              reducedMotion={reducedMotion}
-              hoveredGiftId={hoveredGiftId}
-              focusedGiftId={focusedGiftId}
-              openedGiftIds={openedGiftIds}
-              burstCounters={burstCounters}
-              onHoverGift={onHoverGift}
-              onSelectGift={onSelectGift}
-              fallback={
-                <FallbackGiftStage
-                  openedGiftIds={openedGiftIds}
-                  onSelectGift={onSelectGift}
-                />
-              }
-            />
-          ) : (
-            <FallbackGiftStage
-              openedGiftIds={openedGiftIds}
-              onSelectGift={onSelectGift}
-            />
-          )}
         </div>
 
-        {/* Bidirectionally synced Gift Cards with individual Replay controls */}
+        {/* Always-readable Gift Cards */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"

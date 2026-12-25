@@ -12,22 +12,22 @@ export function GiftOpeningStatus({ gift }: { gift: GiftData | null }) {
       {gift && (
         <motion.div
           key={gift.id}
-          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          initial={{ opacity: 0, y: 12, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -10, scale: 0.96 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: -8, scale: 0.96 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           style={{
             borderColor: gift.experience.backgroundTheme.statusBorder,
             color: gift.experience.backgroundTheme.statusText,
           }}
-          className="pointer-events-none absolute top-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 rounded-full border bg-[#060913]/88 px-5 py-2.5 text-xs font-medium tracking-[0.12em] uppercase shadow-[0_12px_36px_rgba(0,0,0,0.6)] backdrop-blur-xl whitespace-nowrap"
+          className="pointer-events-none absolute top-4 left-1/2 z-20 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center gap-2 rounded-2xl border bg-[#050810]/94 px-4 py-2.5 text-center text-xs font-medium leading-snug tracking-[0.08em] uppercase shadow-[0_12px_36px_rgba(0,0,0,0.75)] backdrop-blur-xl"
         >
           <Sparkles
-            className="h-3.5 w-3.5 animate-pulse"
+            className="h-3.5 w-3.5 shrink-0 animate-pulse"
             style={{ color: gift.visual.accentLight }}
             aria-hidden="true"
           />
-          {gift.experience.openingLabel}
+          <span>{gift.experience.openingLabel}</span>
         </motion.div>
       )}
     </AnimatePresence>
@@ -35,7 +35,7 @@ export function GiftOpeningStatus({ gift }: { gift: GiftData | null }) {
 }
 
 /**
- * Pure CSS/SVG 3D Fallback used ONLY if WebGL is unavailable or throws an error.
+ * Pure CSS/SVG 3D Fallback used if WebGL is unavailable or throws an error.
  */
 export function FallbackHeroGift() {
   return (
@@ -70,7 +70,7 @@ export function FallbackGiftStage({
   onSelectGift: (id: GiftId) => void;
 }) {
   return (
-    <div className="grid h-full w-full grid-cols-2 place-items-center gap-5 p-6 sm:grid-cols-4 sm:gap-8 sm:p-12">
+    <div className="grid h-full w-full grid-cols-2 place-items-center gap-4 p-5 sm:grid-cols-4 sm:gap-8 sm:p-10">
       {MYSTERY_GIFTS.map((gift) => {
         const opened = openedGiftIds.includes(gift.id);
         return (
@@ -79,7 +79,7 @@ export function FallbackGiftStage({
             type="button"
             onClick={() => onSelectGift(gift.id)}
             className={cn(
-              "group relative flex w-full max-w-[160px] cursor-pointer flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all hover:-translate-y-2 hover:border-[#F5C76B]/55"
+              "group relative flex w-full max-w-[165px] cursor-pointer flex-col items-center gap-3 rounded-2xl border border-white/18 bg-[#080E1E]/85 p-4 transition-all hover:-translate-y-1 hover:border-[#F5C76B]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
             )}
           >
             <div className="relative h-24 w-24">
@@ -112,7 +112,7 @@ export function FallbackGiftStage({
                 />
               )}
             </div>
-            <span className="text-center font-serif text-xs text-[#F8FAFC]">
+            <span className="text-center font-serif text-sm font-medium text-[#F8FAFC]">
               {gift.shortTitle}
             </span>
           </button>

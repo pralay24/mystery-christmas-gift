@@ -14,11 +14,11 @@ interface RevealProps {
   onShare: (gift: GiftData) => void;
 }
 
-const FIREWORK_SPARKS = Array.from({ length: 20 }, (_, i) => {
-  const angle = (i / 20) * Math.PI * 2;
+const FIREWORK_SPARKS = Array.from({ length: 18 }, (_, i) => {
+  const angle = (i / 18) * Math.PI * 2;
   return {
-    dx: Math.cos(angle) * (65 + (i % 3) * 28),
-    dy: Math.sin(angle) * (65 + (i % 3) * 28),
+    dx: Math.cos(angle) * (62 + (i % 3) * 26),
+    dy: Math.sin(angle) * (62 + (i % 3) * 26),
     color: i % 3 === 0 ? "#F5C76B" : i % 3 === 1 ? "#FFF4CC" : "#6EE7B7",
   };
 });
@@ -35,76 +35,74 @@ export function ChristmasSpecialReveal({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.36 } }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      exit={{ opacity: 0, transition: { duration: 0.3 } }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`Christmas special celebration: ${gift.headline}`}
     >
-      {/* Magical festive forest backdrop */}
       <button
         type="button"
         aria-label="Close christmas special"
         onClick={onClose}
-        className="absolute inset-0 cursor-pointer bg-[radial-gradient(circle_at_50%_40%,rgba(16,185,129,0.22),rgba(6,40,31,0.92)_48%,rgba(3,12,9,0.97)_85%)] backdrop-blur-lg"
+        className="absolute inset-0 z-0 cursor-pointer bg-[radial-gradient(circle_at_50%_40%,rgba(16,185,129,0.22),rgba(6,40,31,0.95)_48%,rgba(3,12,9,0.98)_85%)] backdrop-blur-lg"
       />
 
-      {/* Ambient golden fireworks bursts behind the card */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-[18%] left-[16%]">
+      {/* Fireworks bursts strictly behind card (z-0) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute top-[18%] left-[14%]">
           {FIREWORK_SPARKS.map((s, i) => (
             <motion.span
               key={`fw1-${i}`}
               style={{ backgroundColor: s.color }}
               initial={{ x: 0, y: 0, opacity: 0, scale: 0.5 }}
-              animate={{ x: s.dx, y: s.dy, opacity: [0, 1, 0], scale: [0.6, 1.3, 0] }}
-              transition={{ duration: 1.9, delay: i * 0.02, repeat: Infinity, repeatDelay: 1.4, ease: "easeOut" }}
-              className="absolute h-2 w-2 rounded-full shadow-[0_0_12px_2px_rgba(245,199,107,0.75)]"
+              animate={{ x: s.dx, y: s.dy, opacity: [0, 0.9, 0], scale: [0.6, 1.25, 0] }}
+              transition={{ duration: 2.0, delay: i * 0.02, repeat: Infinity, repeatDelay: 1.5, ease: "easeOut" }}
+              className="absolute h-2 w-2 rounded-full shadow-[0_0_12px_2px_rgba(245,199,107,0.7)]"
             />
           ))}
         </div>
-        <div className="absolute top-[22%] right-[16%]">
+        <div className="absolute top-[22%] right-[14%]">
           {FIREWORK_SPARKS.map((s, i) => (
             <motion.span
               key={`fw2-${i}`}
               style={{ backgroundColor: s.color }}
               initial={{ x: 0, y: 0, opacity: 0, scale: 0.5 }}
-              animate={{ x: s.dx, y: s.dy, opacity: [0, 1, 0], scale: [0.6, 1.3, 0] }}
-              transition={{ duration: 1.9, delay: 0.85 + i * 0.02, repeat: Infinity, repeatDelay: 1.4, ease: "easeOut" }}
-              className="absolute h-2 w-2 rounded-full shadow-[0_0_12px_2px_rgba(245,199,107,0.75)]"
+              animate={{ x: s.dx, y: s.dy, opacity: [0, 0.9, 0], scale: [0.6, 1.25, 0] }}
+              transition={{ duration: 2.0, delay: 0.9 + i * 0.02, repeat: Infinity, repeatDelay: 1.5, ease: "easeOut" }}
+              className="absolute h-2 w-2 rounded-full shadow-[0_0_12px_2px_rgba(245,199,107,0.7)]"
             />
           ))}
         </div>
       </div>
 
-      {/* Grand Festive Forest Proclamation Card */}
+      {/* Festive Forest Celebration Card (z-10, NO horizontal text distortion!) */}
       <motion.div
-        initial={{ opacity: 0, scaleX: 0.35, scaleY: 0.92 }}
-        animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
-        exit={{ opacity: 0, scaleY: 0.82, y: 24, transition: { duration: 0.3 } }}
-        transition={{ duration: 0.7, ease: LUXE_EASE }}
-        className="relative z-10 w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[28px] border border-[#F5C76B]/55 bg-gradient-to-br from-[#0B352A]/96 via-[#07241C]/98 to-[#041410]/99 shadow-[0_40px_110px_rgba(0,0,0,0.78),0_0_80px_rgba(16,185,129,0.22)]"
+        initial={{ opacity: 0, y: 26, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 18, scale: 0.95, transition: { duration: 0.25 } }}
+        transition={{ duration: 0.55, ease: LUXE_EASE }}
+        className="relative z-10 w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[28px] border border-[#F5C76B]/60 bg-gradient-to-br from-[#0A3026] via-[#07221B] to-[#041410] shadow-[0_40px_110px_rgba(0,0,0,0.85),0_0_80px_rgba(16,185,129,0.2)]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 z-20 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#F5C76B]/40 bg-[#0F4637]/60 text-[#FFE8B0] transition-colors hover:bg-[#175B49]"
+          className="absolute top-5 right-5 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#F5C76B]/55 bg-[#0B352A] text-[#FFF0C2] transition-colors hover:bg-[#145141] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="grid grid-cols-1 items-center gap-6 p-7 sm:grid-cols-12 sm:p-10">
-          {/* Glowing miniature Christmas tree illustration centerpiece */}
+        <div className="grid grid-cols-1 items-center gap-6 px-6 pt-12 pb-8 sm:grid-cols-12 sm:p-10">
           <div className="flex flex-col items-center justify-center sm:col-span-5">
             <motion.svg
               viewBox="0 0 180 220"
-              className="h-48 w-40 drop-shadow-[0_0_28px_rgba(245,199,107,0.35)] sm:h-56 sm:w-44"
+              className="h-44 w-36 drop-shadow-[0_0_28px_rgba(245,199,107,0.32)] sm:h-56 sm:w-44"
               fill="none"
               aria-hidden="true"
-              initial={{ scale: 0.55, y: 18, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              transition={{ duration: 0.75, delay: 0.12, ease: LUXE_EASE }}
+              initial={{ scale: 0.85, opacity: 0.9 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6, ease: LUXE_EASE }}
             >
               <circle cx="90" cy="112" r="76" fill="url(#treeHalo)" />
               <path d="M90 14 L95 26 L108 27 L98 35 L101 48 L90 40 L79 48 L82 35 L72 27 L85 26 Z" fill="#FFE6A6" />
@@ -126,34 +124,46 @@ export function ChristmasSpecialReveal({
                 </radialGradient>
               </defs>
             </motion.svg>
-            <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#F5C76B]/35 bg-[#F5C76B]/12 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#FFE6A6]">
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#F5C76B]/45 bg-[#F5C76B]/16 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFF0C2]">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               December 25 Edition
             </span>
           </div>
 
-          {/* Festive celebration copy */}
           <div className="text-center sm:col-span-7 sm:text-left">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#6EE7B7]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A7F3D0]">
               Gift {gift.number} · {gift.surpriseType}
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#FFF8E6] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-[clamp(1.75rem,4.4vw,2.45rem)] font-medium leading-tight tracking-tight text-[#FFF8E8]">
               {gift.headline}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#DCFCE7]/90">
+            <p className="mt-4 text-[15px] leading-relaxed text-[#F0FDF4]">
               {gift.message}
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-[#A7F3D0]/85 sm:text-sm">
+            <p className="mt-3 text-sm leading-relaxed text-[#D1FAE5]">
               {gift.secondaryParagraph}
             </p>
 
-            <p className="mt-4 font-script text-3xl text-[#F5C76B]">{gift.signature}</p>
+            <div className="mt-4 rounded-xl border border-[#F5C76B]/30 bg-white/[0.06] px-4 py-2.5 text-left">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FFE5A0]">
+                {gift.keepsakeBadge}
+              </p>
+              <p className="mt-0.5 text-xs text-[#E6F8EF]">{gift.keepsakeDetail}</p>
+            </div>
+
+            <blockquote className="mt-4 font-serif text-sm italic leading-relaxed text-[#FFEAB8]">
+              &ldquo;{gift.quote}&rdquo;
+            </blockquote>
+
+            <p className="mt-3 font-script text-[clamp(1.6rem,3.8vw,2rem)] leading-snug text-[#FFE29A]">
+              {gift.signature}
+            </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
               <button
                 type="button"
                 onClick={onOpenAnother}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-b from-[#F9D989] to-[#C8963E] px-5 py-2.5 text-xs font-semibold text-[#17211A] shadow-lg transition-all hover:brightness-110"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-gradient-to-b from-[#FFE6A6] to-[#C8963E] px-5 py-2.5 text-xs font-semibold text-[#141C16] shadow-lg transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE6A6]"
               >
                 <Gift className="h-3.5 w-3.5" aria-hidden="true" />
                 {hasUnopenedGifts ? "Open Another Gift" : "Back To Gifts"}
@@ -161,7 +171,7 @@ export function ChristmasSpecialReveal({
               <button
                 type="button"
                 onClick={onReplay}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#6EE7B7]/35 bg-[#0F4637]/60 px-4 py-2.5 text-xs font-medium text-[#CCFBF1] transition-colors hover:bg-[#16604C]"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-full border border-[#6EE7B7]/50 bg-[#0F4637] px-4 py-2.5 text-xs font-medium text-[#ECFDF5] transition-colors hover:bg-[#17614D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Replay
@@ -169,7 +179,7 @@ export function ChristmasSpecialReveal({
               <button
                 type="button"
                 onClick={() => onShare(gift)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/35 px-4 py-2.5 text-xs font-medium text-[#FFE6A6] transition-colors hover:bg-white/10"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/45 bg-white/[0.06] px-4 py-2.5 text-xs font-medium text-[#FFF0C2] transition-colors hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
               >
                 <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Share

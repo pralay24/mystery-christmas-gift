@@ -47,13 +47,13 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-40 transition-all duration-500",
+        "fixed top-0 left-0 right-0 z-40 transition-all duration-400",
         scrolled
-          ? "border-b border-white/[0.08] bg-[#060A15]/78 py-3 backdrop-blur-xl"
-          : "bg-transparent py-5"
+          ? "border-b border-white/12 bg-[#050810]/92 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          : "bg-gradient-to-b from-[#050810]/85 via-[#050810]/45 to-transparent py-4 sm:py-5"
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
         {/* Brand */}
         <a
           href="#hero"
@@ -61,24 +61,27 @@ export function Navbar({
             e.preventDefault();
             handleLink("hero");
           }}
-          className="group inline-flex shrink-0 items-center gap-2.5 text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] rounded-full pr-2"
+          className="text-safe-shadow group inline-flex shrink-0 items-center gap-2.5 rounded-full pr-2 text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5C76B]/45 bg-[#F5C76B]/12 text-[#F5C76B] transition-all group-hover:bg-[#F5C76B]/22 group-hover:shadow-[0_0_20px_rgba(245,199,107,0.3)]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5C76B]/60 bg-[#0A1020]/85 text-[#F5C76B] transition-all group-hover:bg-[#F5C76B]/22 group-hover:shadow-[0_0_20px_rgba(245,199,107,0.3)]">
             <Gift className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="font-serif text-base font-medium tracking-tight sm:text-lg whitespace-nowrap">
-            Mystery <span className="text-[#F5C76B]">Gift</span>
+            Mystery <span className="text-[#FFE094]">Gift</span>
           </span>
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1.5 backdrop-blur-md">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1 rounded-full border border-white/18 bg-[#060B18]/78 px-2 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.38)] backdrop-blur-xl"
+        >
           {NAV_ITEMS.map((item) => (
             <button
               key={item.target}
               type="button"
               onClick={() => handleLink(item.target)}
-              className="cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.06em] text-[#CBD5E1] uppercase transition-colors hover:bg-white/[0.08] hover:text-[#F5C76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] whitespace-nowrap"
+              className="cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.06em] text-[#E2E8F0] uppercase transition-colors hover:bg-white/[0.12] hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] whitespace-nowrap"
             >
               {item.label}
             </button>
@@ -86,15 +89,17 @@ export function Navbar({
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5">
-          <div className="hidden lg:flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] tracking-[0.08em] text-[#CBD5E1] uppercase">
+        <div className="flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2 rounded-full border border-white/16 bg-[#060B18]/78 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] text-[#E2E8F0] uppercase backdrop-blur-xl">
             <span className="flex items-center gap-1" aria-hidden="true">
               {Array.from({ length: totalGifts }).map((_, i) => (
                 <span
                   key={i}
                   className={cn(
                     "h-1.5 w-1.5 rotate-45 transition-colors duration-300",
-                    i < openedCount ? "bg-[#F5C76B] shadow-[0_0_8px_#F5C76B]" : "bg-white/20"
+                    i < openedCount
+                      ? "bg-[#F5C76B] shadow-[0_0_8px_#F5C76B]"
+                      : "bg-white/30"
                   )}
                 />
               ))}
@@ -111,7 +116,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F8FAFC] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/22 bg-[#060B18]/82 text-[#F8FAFC] backdrop-blur-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -122,12 +127,12 @@ export function Navbar({
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22 }}
             aria-label="Mobile navigation"
-            className="mx-4 mt-3 overflow-hidden rounded-2xl border border-[#F5C76B]/25 bg-[#080E1E]/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="mx-4 mt-3 overflow-hidden rounded-2xl border border-[#F5C76B]/35 bg-[#070C1B]/98 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -135,13 +140,13 @@ export function Navbar({
                   key={item.target}
                   type="button"
                   onClick={() => handleLink(item.target)}
-                  className="w-full cursor-pointer rounded-xl px-4 py-3 text-left text-sm font-medium text-[#E2E8F0] transition-colors hover:bg-white/[0.07] hover:text-[#F5C76B]"
+                  className="w-full min-h-[44px] cursor-pointer rounded-xl px-4 py-2.5 text-left text-sm font-medium text-[#F1F5F9] transition-colors hover:bg-white/[0.1] hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
                 >
                   {item.label}
                 </button>
               ))}
             </div>
-            <div className="mt-2 border-t border-white/10 px-4 pt-3 pb-1 text-xs text-[#A9B2C3]">
+            <div className="mt-2 border-t border-white/12 px-4 pt-3 pb-1 text-xs font-medium text-[#CBD5E1]">
               {openedCount} of {totalGifts} mystery gifts unwrapped
             </div>
           </motion.nav>
