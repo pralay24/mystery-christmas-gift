@@ -1,81 +1,92 @@
 import type { WishItem } from "@/types";
+import {
+  WISH_MESSAGE_MAX,
+  WISH_NAME_MAX,
+  WISH_PROMPTS,
+  validateWishInput,
+  type CreateWishInput,
+  type WishValidationError,
+} from "./wishValidation";
 
-export const WISH_STORAGE_KEY = "mystery-christmas-gift:wishes:v1";
-export const WISH_NAME_MAX = 40;
-export const WISH_MESSAGE_MAX = 240;
+export {
+  WISH_MESSAGE_MAX,
+  WISH_NAME_MAX,
+  WISH_PROMPTS,
+  validateWishInput,
+  type CreateWishInput,
+  type WishValidationError,
+};
 
-const TONES: WishItem["tone"][] = ["gold", "ruby", "emerald", "midnight"];
+const HEARTED_KEY = "mystery-christmas-gift:hearted:v1";
+const TOKENS_KEY = "mystery-christmas-gift:wish-tokens:v1";
 
-export interface CreateWishInput {
-  name: string;
-  message: string;
-}
-
-export interface WishValidationError {
-  name?: string;
-  message?: string;
-}
-
-export function validateWishInput(input: CreateWishInput): WishValidationError {
-  const errors: WishValidationError = {};
-  const trimmedName = input.name.trim();
-  const trimmedMessage = input.message.trim();
-
-  if (!trimmedName) {
-    errors.name = "Please share your name or a festive nickname.";
-  } else if (trimmedName.length < 2) {
-    errors.name = "Name must be at least 2 characters.";
-  } else if (trimmedName.length > WISH_NAME_MAX) {
-    errors.name = `Name must be ${WISH_NAME_MAX} characters or fewer.`;
-  }
-
-  if (!trimmedMessage) {
-    errors.message = "Write a little Christmas wish before hanging it on the wall.";
-  } else if (trimmedMessage.length < 6) {
-    errors.message = "Tell us a tiny bit more — at least 6 characters.";
-  } else if (trimmedMessage.length > WISH_MESSAGE_MAX) {
-    errors.message = `Wish must be ${WISH_MESSAGE_MAX} characters or fewer.`;
-  }
-
-  return errors;
-}
-
-function readRawWishes(): WishItem[] {
-  if (typeof window === "undefined") return [];
+function readHeartedSet(): Set<string> {
+  if (typeof window === "undefined") return new Set();
   try {
-    const raw = window.localStorage.getItem(WISH_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is WishItem =>
-        item &&
-        typeof item.id === "string" &&
-        typeof item.name === "string" &&
-        typeof item.message === "string" &&
-        typeof item.createdAt === "string"
-    );
+    const raw = window.localStorage.getItem(HEARTED_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr.filter((v) => typeof v === "string")) : new Set();
   } catch {
-    return [];
+    return new Set();
   }
 }
 
-function writeRawWishes(wishes: WishItem[]): void {
+function writeHeartedSet(set: Set<string>): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes));
+    window.localStorage.setItem(HEARTED_KEY, JSON.stringify([...set]));
   } catch {
-    // Storage quota or privacy mode; handled gracefully
+    // Ignore quota errors
   }
+}
+
+function readTokenMap(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(TOKENS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, string>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeTokenMap(map: Record<string, string>): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(TOKENS_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore quota errors
+  }
+}
+
+function decorate(wish: WishItem): WishItem {
+  const hearted = readHeartedSet();
+  const tokens = readTokenMap();
+  return {
+    ...wish,
+    heartedByMe: hearted.has(wish.id),
+    canDelete: Boolean(tokens[wish.id]),
+  };
 }
 
 /**
- * Modular wish repository backed by localStorage.
- * Swap these async functions with API/DB calls later without touching UI components.
+ * Shared wish repository backed by Next.js API routes + Neon Postgres.
+ * Tracks only personal heart toggles and author delete tokens locally.
  */
 export const wishRepository = {
   async list(): Promise<WishItem[]> {
-    return readRawWishes();
+    const res = await fetch("/api/wishes", { cache: "no-store" });
+    if (!res.ok) {
+      const data = (await res.json().catch(() => null)) as { error?: string } | null;
+      throw new Error(data?.error || "Unable to load wishes.");
+    }
+    const data = (await res.json()) as { wishes: WishItem[] };
+    return (data.wishes || []).map(decorate);
   },
 
   async create(input: CreateWishInput): Promise<WishItem> {
@@ -84,50 +95,84 @@ export const wishRepository = {
       throw new Error(errors.name || errors.message || "Invalid wish");
     }
 
-    const existing = readRawWishes();
-    const id =
-      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-        ? crypto.randomUUID()
-        : `wish-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-
-    const nextWish: WishItem = {
-      id,
-      name: input.name.trim(),
-      message: input.message.trim(),
-      createdAt: new Date().toISOString(),
-      hearts: 0,
-      heartedByMe: false,
-      tone: TONES[existing.length % TONES.length],
-    };
-
-    const updated = [nextWish, ...existing];
-    writeRawWishes(updated);
-    return nextWish;
-  },
-
-  async toggleHeart(id: string): Promise<WishItem[]> {
-    const updated = readRawWishes().map((wish) => {
-      if (wish.id !== id) return wish;
-      const nextHearted = !wish.heartedByMe;
-      return {
-        ...wish,
-        heartedByMe: nextHearted,
-        hearts: Math.max(0, (wish.hearts || 0) + (nextHearted ? 1 : -1)),
-      };
+    const res = await fetch("/api/wishes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: input.name.trim(),
+        message: input.message.trim(),
+      }),
     });
-    writeRawWishes(updated);
-    return updated;
+
+    const data = (await res.json().catch(() => null)) as {
+      wish?: WishItem;
+      deleteToken?: string;
+      error?: string;
+    } | null;
+
+    if (!res.ok || !data?.wish) {
+      throw new Error(data?.error || "Could not save your wish.");
+    }
+
+    if (data.deleteToken) {
+      const tokens = readTokenMap();
+      tokens[data.wish.id] = data.deleteToken;
+      writeTokenMap(tokens);
+    }
+
+    return decorate(data.wish);
   },
 
-  async remove(id: string): Promise<WishItem[]> {
-    const updated = readRawWishes().filter((wish) => wish.id !== id);
-    writeRawWishes(updated);
-    return updated;
+  async toggleHeart(id: string): Promise<{ id: string; hearts: number; heartedByMe: boolean }> {
+    const hearted = readHeartedSet();
+    const currentlyHearted = hearted.has(id);
+    const action = currentlyHearted ? "unlike" : "like";
+
+    const res = await fetch(`/api/wishes/${encodeURIComponent(id)}/heart`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action }),
+    });
+
+    const data = (await res.json().catch(() => null)) as {
+      id?: string;
+      hearts?: number;
+      error?: string;
+    } | null;
+
+    if (!res.ok || typeof data?.hearts !== "number") {
+      throw new Error(data?.error || "Unable to update heart count.");
+    }
+
+    if (currentlyHearted) hearted.delete(id);
+    else hearted.add(id);
+    writeHeartedSet(hearted);
+
+    return {
+      id,
+      hearts: data.hearts,
+      heartedByMe: !currentlyHearted,
+    };
+  },
+
+  async remove(id: string): Promise<void> {
+    const tokens = readTokenMap();
+    const token = tokens[id];
+    if (!token) {
+      throw new Error("You can only delete wishes posted from this browser.");
+    }
+
+    const res = await fetch(`/api/wishes/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { "x-delete-token": token },
+    });
+
+    const data = (await res.json().catch(() => null)) as { error?: string } | null;
+    if (!res.ok) {
+      throw new Error(data?.error || "Unable to delete wish.");
+    }
+
+    delete tokens[id];
+    writeTokenMap(tokens);
   },
 };
-
-export const WISH_PROMPTS: string[] = [
-  "Wishing everyone gentle mornings, warm laughter, and brave new beginnings.",
-  "May my family stay healthy, close, and surrounded by peace all year long.",
-  "Here is to quiet snow, honest friendships, and dreams finding their doorway.",
-];

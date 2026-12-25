@@ -1,8 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Loader2, Send, Sparkles, Stars, Trash2 } from "lucide-react";
+import {
+  AlertCircle,
+  Heart,
+  Loader2,
+  RefreshCw,
+  Send,
+  Sparkles,
+  Stars,
+  Trash2,
+} from "lucide-react";
 import type { WishItem } from "@/types";
 import { Button } from "@/components/ui/Button";
 import {
@@ -36,23 +45,33 @@ export function WishWall({
 }: WishWallProps) {
   const [wishes, setWishes] = useState<WishItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<WishValidationError>({});
   const [submitting, setSubmitting] = useState(false);
   const [justSubmittedId, setJustSubmittedId] = useState<string | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    wishRepository.list().then((items) => {
-      if (!active) return;
+  const loadWishes = useCallback(async (isRefresh = false) => {
+    if (isRefresh) setRefreshing(true);
+    setLoadError(null);
+    try {
+      const items = await wishRepository.list();
       setWishes(items);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error ? err.message : "Unable to load wishes right now."
+      );
+    } finally {
       setLoaded(true);
-    });
-    return () => {
-      active = false;
-    };
+      setRefreshing(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadWishes(false);
+  }, [loadWishes]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,16 +85,15 @@ export function WishWall({
     setSubmitting(true);
     onInteractionSound?.();
 
-    await new Promise((r) => window.setTimeout(r, 420));
-
     try {
       const created = await wishRepository.create({ name, message });
       setWishes((prev) => [created, ...prev]);
       setName("");
       setMessage("");
       setErrors({});
+      setLoadError(null);
       setJustSubmittedId(created.id);
-      onWishSuccess("Your wish is now glowing on the wall.");
+      onWishSuccess("Your wish is now live on the shared wall!");
       window.setTimeout(() => setJustSubmittedId(null), 1800);
     } catch (err) {
       onWishError(
@@ -88,15 +106,33 @@ export function WishWall({
 
   const handleToggleHeart = async (id: string) => {
     onInteractionSound?.();
-    const next = await wishRepository.toggleHeart(id);
-    setWishes(next);
+    try {
+      const updated = await wishRepository.toggleHeart(id);
+      setWishes((prev) =>
+        prev.map((w) =>
+          w.id === id
+            ? { ...w, hearts: updated.hearts, heartedByMe: updated.heartedByMe }
+            : w
+        )
+      );
+    } catch (err) {
+      onWishError(
+        err instanceof Error ? err.message : "Unable to update heart."
+      );
+    }
   };
 
   const handleRemove = async (id: string) => {
     onInteractionSound?.();
-    const next = await wishRepository.remove(id);
-    setWishes(next);
-    onWishSuccess("Wish removed from the wall.");
+    try {
+      await wishRepository.remove(id);
+      setWishes((prev) => prev.filter((w) => w.id !== id));
+      onWishSuccess("Wish removed from the wall.");
+    } catch (err) {
+      onWishError(
+        err instanceof Error ? err.message : "Unable to delete wish."
+      );
+    }
   };
 
   const handleInspire = () => {
@@ -137,8 +173,8 @@ export function WishWall({
             Christmas Wish Wall
           </h2>
           <p className="mt-4 text-[clamp(0.92rem,1.4vw,1.02rem)] leading-relaxed text-[#D8E0EE]">
-            Write a hope, a thank-you note, or a quiet blessing. Your wishes
-            stay saved in this browser for your return beneath the snow.
+            Write a hope, a thank-you note, or a quiet blessing. Every wish is
+            saved to our live shared wall for everyone who visits.
           </p>
         </motion.div>
 
@@ -268,19 +304,37 @@ export function WishWall({
               </Button>
 
               <p className="text-center text-xs text-[#CBD5E1]">
-                Saved locally on your device · No sign-in required
+                Public shared wall · Visible to everyone visiting this page
               </p>
             </div>
           </motion.form>
 
           {/* Wish Cards Area */}
           <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center justify-between px-1">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E2E8F0]">
-                {wishes.length === 0
+                {loadError
+                  ? "Could not reach Wish Wall"
+                  : wishes.length === 0
                   ? "Awaiting the first star"
                   : `${wishes.length} ${wishes.length === 1 ? "Wish" : "Wishes"} Shimmering`}
               </span>
+
+              <button
+                type="button"
+                disabled={refreshing}
+                onClick={() => {
+                  onInteractionSound?.();
+                  loadWishes(true);
+                }}
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[#0A1020]/85 px-3 py-1 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-[#F5C76B]/55 hover:text-[#FFE8B0] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+              >
+                <RefreshCw
+                  className={cn("h-3.5 w-3.5", refreshing && "animate-spin")}
+                  aria-hidden="true"
+                />
+                Refresh
+              </button>
             </div>
 
             {!loaded ? (
@@ -292,6 +346,19 @@ export function WishWall({
                   />
                 ))}
               </div>
+            ) : loadError ? (
+              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-[#FCA5A5]/35 bg-[#1B0D12]/80 px-6 py-10 text-center">
+                <AlertCircle className="h-8 w-8 text-[#FECACA]" aria-hidden="true" />
+                <p className="mt-3 text-sm font-medium text-[#FFE4E6]">{loadError}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="mt-5"
+                  onClick={() => loadWishes(true)}
+                >
+                  Try Again
+                </Button>
+              </div>
             ) : wishes.length === 0 ? (
               <div className="flex min-h-[340px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#F5C76B]/38 bg-[#080E1E]/88 px-6 py-12 text-center backdrop-blur-md">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#F5C76B]/45 bg-[#F5C76B]/14 text-[#FFE094] shadow-[0_0_32px_rgba(245,199,107,0.18)]">
@@ -301,8 +368,8 @@ export function WishWall({
                   The Sky Is Waiting For Your Wish
                 </h3>
                 <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-[#D5DCE8]">
-                  Be the first to hang a golden wish on the wall. Every memory
-                  you leave glows right here whenever you come back.
+                  Be the first to hang a golden wish on the shared wall. Everyone
+                  who visits will see it glowing right here.
                 </p>
               </div>
             ) : (
@@ -360,14 +427,16 @@ export function WishWall({
                             <span>{wish.hearts}</span>
                           </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handleRemove(wish.id)}
-                            aria-label={`Remove wish from ${wish.name}`}
-                            className="inline-flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/[0.05] text-[#E2E8F0] transition-colors hover:border-[#FCA5A5]/65 hover:text-[#FECACA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
+                          {wish.canDelete && (
+                            <button
+                              type="button"
+                              onClick={() => handleRemove(wish.id)}
+                              aria-label={`Remove wish from ${wish.name}`}
+                              className="inline-flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/[0.05] text-[#E2E8F0] transition-colors hover:border-[#FCA5A5]/65 hover:text-[#FECACA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                          )}
                         </div>
                       </div>
                     </motion.article>

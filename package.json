@@ -10,6 +10,7 @@
     "generate-audio": "node scripts/generate-audio.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.3",
