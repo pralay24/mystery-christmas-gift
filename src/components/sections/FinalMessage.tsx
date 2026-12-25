@@ -1,0 +1,133 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
+import { ArrowUp, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { useInViewport, useIsMobile } from "@/hooks/useMediaQuery";
+import { isWebGLAvailable, scrollToSection } from "@/lib/utils";
+import { fadeUpVariant } from "@/lib/animations";
+
+const ChristmasTreeScene = dynamic(
+  () =>
+    import("@/components/three/ChristmasTree3D").then(
+      (m) => m.ChristmasTreeScene
+    ),
+  { ssr: false }
+);
+
+function FallbackTree() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="absolute h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.22),rgba(18,59,50,0.32)_52%,transparent_76%)] blur-2xl"
+      />
+      <svg
+        viewBox="0 0 220 280"
+        className="relative h-72 w-56 drop-shadow-[0_0_32px_rgba(245,199,107,0.28)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M110 18 L116 32 L131 33 L119 42 L123 57 L110 48 L97 57 L101 42 L89 33 L104 32 Z"
+          fill="#F5C76B"
+        />
+        <polygon points="110,48 64,116 156,116" fill="#124236" />
+        <polygon points="110,88 46,176 174,176" fill="#0F382F" />
+        <polygon points="110,132 28,236 192,236" fill="#124236" />
+        <rect x="96" y="236" width="28" height="28" rx="3" fill="#2D1B12" />
+        <circle cx="92" cy="108" r="5" fill="#F5C76B" />
+        <circle cx="132" cy="136" r="5" fill="#C62828" />
+        <circle cx="80" cy="166" r="5" fill="#F8FAFC" />
+        <circle cx="144" cy="202" r="5" fill="#F5C76B" />
+        <circle cx="72" cy="216" r="5" fill="#C62828" />
+        <circle cx="110" cy="192" r="4" fill="#FFE8A6" />
+      </svg>
+    </div>
+  );
+}
+
+export function FinalMessage({ onBackToTop }: { onBackToTop?: () => void }) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInViewport(sectionRef, "260px");
+  const isMobile = useIsMobile();
+  const [webglOk, setWebglOk] = useState(true);
+
+  useEffect(() => {
+    setWebglOk(isWebGLAvailable());
+  }, []);
+
+  return (
+    <section
+      id="finale"
+      ref={sectionRef}
+      className="relative overflow-hidden border-t border-white/[0.06] bg-gradient-to-b from-[#050810] via-[#070E1B] to-[#04060D] py-20 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/4 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.12),rgba(18,59,50,0.14)_45%,transparent_72%)] blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        {/* Glowing 3D Christmas Tree */}
+        <div className="relative h-[400px] w-full sm:h-[480px] lg:col-span-6 lg:h-[540px]">
+          {inView && webglOk ? (
+            <ChristmasTreeScene isMobile={isMobile} />
+          ) : (
+            <FallbackTree />
+          )}
+        </div>
+
+        {/* Final Message */}
+        <motion.div
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: "some" }}
+          className="text-center lg:col-span-6 lg:text-left"
+        >
+          <p className="inline-flex items-center gap-2 font-script text-3xl text-[#F5C76B] sm:text-4xl">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            With Love & Light
+          </p>
+
+          <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[54px]">
+            May Your Christmas Be Filled With{" "}
+            <span className="bg-gradient-to-r from-[#FFF0C2] via-[#F5C76B] to-[#D6AD64] bg-clip-text text-transparent">
+              Magic.
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#CBD5E1] lg:mx-0">
+            Sometimes the best gifts aren&apos;t wrapped in boxes. They&apos;re
+            wrapped in love, happiness, and unforgettable memories.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={() => {
+                onBackToTop?.();
+                scrollToSection("hero");
+              }}
+            >
+              <ArrowUp className="h-4 w-4 text-[#F5C76B]" aria-hidden="true" />
+              Back To Top
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => scrollToSection("collection")}
+            >
+              Revisit The Gifts
+            </Button>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

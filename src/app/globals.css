@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-midnight: #080d1a;
+  --color-midnight-deep: #050810;
+  --color-christmas-red: #c62828;
+  --color-burgundy: #681b2b;
+  --color-golden-glow: #f5c76b;
+  --color-gold-soft: #d6ad64;
+  --color-snow-white: #f8fafc;
+  --color-forest-green: #123b32;
+  --color-muted: #a9b2c3;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-script: var(--font-script), "Great Vibes", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050810;
+    color: #f8fafc;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@keyframes introSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.82;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(26px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.intro-snow-flake {
+  animation-name: introSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050810;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 173, 100, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 199, 107, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro-snow-flake {
+    animation: none !important;
+  }
+}
