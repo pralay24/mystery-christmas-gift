@@ -25,6 +25,7 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mystery-christmas-gift.vercel.app"),
   title: "Mystery Christmas Gift — Unwrap the Magic",
   description:
     "An interactive 3D cinematic Christmas wonderland. Explore four handcrafted mystery gift boxes, unwrap heartfelt surprises, share your wishes, and step into the magic of winter.",
@@ -33,6 +34,21 @@ export const metadata: Metadata = {
     description:
       "Every box holds a little magic. Choose your 3D gift and discover what's waiting inside.",
     type: "website",
+    images: [
+      {
+        url: "/images/santa-3d.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "3D render of Santa Claus holding a glowing red and gold mystery Christmas gift",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mystery Christmas Gift — Unwrap the Magic",
+    description:
+      "Every box holds a little magic. Choose your 3D gift and discover what's waiting inside.",
+    images: ["/images/santa-3d.jpg"],
   },
 };
 

@@ -10,6 +10,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { GiftCollection } from "@/components/sections/GiftCollection";
+import { SantaMessage } from "@/components/sections/SantaMessage";
 import { WishWall } from "@/components/sections/WishWall";
 import { Countdown } from "@/components/sections/Countdown";
 import { FinalMessage } from "@/components/sections/FinalMessage";
@@ -277,6 +278,8 @@ export function MysteryGiftExperience() {
             onResetCamera={handleResetCamera}
             onResetAllGifts={handleResetAllGifts}
           />
+
+          <SantaMessage onActionClick={() => play("click")} />
 
           <WishWall
             onWishSuccess={(msg) => showToast(msg, "success")}

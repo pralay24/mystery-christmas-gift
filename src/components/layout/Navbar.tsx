@@ -16,6 +16,7 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: "Gifts", target: "collection" },
+  { label: "Santa", target: "santa" },
   { label: "Wish Wall", target: "wishes" },
   { label: "Countdown", target: "countdown" },
   { label: "Magic", target: "finale" },
