@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Gift, Menu, X } from "lucide-react";
 import { SoundToggle } from "@/components/ui/SoundToggle";
+import { SnowToggle } from "@/components/ui/SnowToggle";
 import { cn, scrollToSection } from "@/lib/utils";
 
 interface NavbarProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
+  snowEnabled: boolean;
+  onToggleSnow: () => void;
   openedCount: number;
   totalGifts: number;
   onNavClick?: () => void;
@@ -25,6 +28,8 @@ const NAV_ITEMS = [
 export function Navbar({
   soundEnabled,
   onToggleSound,
+  snowEnabled,
+  onToggleSnow,
   openedCount,
   totalGifts,
   onNavClick,
@@ -110,6 +115,7 @@ export function Navbar({
             </span>
           </div>
 
+          <SnowToggle enabled={snowEnabled} onToggle={onToggleSnow} />
           <SoundToggle enabled={soundEnabled} onToggle={onToggleSound} />
 
           <button

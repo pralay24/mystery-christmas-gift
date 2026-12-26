@@ -6,6 +6,7 @@ import type { GiftData, GiftId } from "@/types";
 import { MYSTERY_GIFTS, getGiftById } from "@/data/gifts";
 import { Loader } from "@/components/ui/Loader";
 import { Toast, type ToastMessage } from "@/components/ui/Toast";
+import { SnowfallOverlay } from "@/components/ui/SnowfallOverlay";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -31,6 +32,8 @@ export function MysteryGiftExperience() {
   const reducedMotion = usePrefersReducedMotion();
 
   const [showIntro, setShowIntro] = useState(true);
+  const [snowEnabled, setSnowEnabled] = useState(true);
+  const [snowHydrated, setSnowHydrated] = useState(false);
   const [hoveredGiftId, setHoveredGiftId] = useState<GiftId | null>(null);
   const [focusedGiftId, setFocusedGiftId] = useState<GiftId | null>(null);
   const [openingGiftId, setOpeningGiftId] = useState<GiftId | null>(null);
@@ -84,6 +87,34 @@ export function MysteryGiftExperience() {
       timersRef.current.push(id);
     }
   }, [showIntro, showToast]);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("mcg-snow-enabled");
+      if (saved === "true" || saved === "false") {
+        setSnowEnabled(saved === "true");
+      } else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setSnowEnabled(false);
+      }
+    } catch {
+      // Ignore storage access errors
+    } finally {
+      setSnowHydrated(true);
+    }
+  }, []);
+
+  const handleToggleSnow = useCallback(() => {
+    play("click");
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("mcg-snow-enabled", String(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  }, [play]);
 
   const handleIntroComplete = useCallback(() => {
     setShowIntro(false);
@@ -251,9 +282,16 @@ export function MysteryGiftExperience() {
       <div className="relative min-h-screen overflow-x-clip bg-[#050810] text-[#F8FAFC]">
         <Loader visible={showIntro} onComplete={handleIntroComplete} />
 
+        <SnowfallOverlay
+          active={snowHydrated && !showIntro && snowEnabled}
+          reducedMotion={reducedMotion}
+        />
+
         <Navbar
           soundEnabled={soundEnabled}
           onToggleSound={toggleSound}
+          snowEnabled={snowEnabled}
+          onToggleSnow={handleToggleSnow}
           openedCount={openedGiftIds.length}
           totalGifts={MYSTERY_GIFTS.length}
           onNavClick={() => play("click")}
