@@ -41,12 +41,12 @@ export function GiftCard({
             : undefined,
       }}
       className={cn(
-        "group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-[#070C1A]/90 p-5 text-left backdrop-blur-xl transition-all duration-300",
+        "group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-[#0E241C]/92 to-[#071510]/95 p-5 text-left backdrop-blur-xl transition-all duration-300",
         isActive || isHovered
           ? "shadow-[0_18px_42px_rgba(0,0,0,0.58)]"
           : isOpened
-          ? "border-[#F5C76B]/38"
-          : "border-white/18 hover:border-[#F5C76B]/55"
+          ? "border-[#F5C76B]/45"
+          : "border-[#F5C76B]/20 hover:border-[#F5C76B]/58"
       )}
     >
       <div

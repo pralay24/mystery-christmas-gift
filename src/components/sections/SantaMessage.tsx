@@ -23,11 +23,15 @@ export function SantaMessage({ onActionClick }: SantaMessageProps) {
   return (
     <section
       id="santa"
-      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#060A15] via-[#090F20] to-[#060A15] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#F5C76B]/18 bg-gradient-to-b from-[#07140F] via-[#260B11] to-[#07140F] py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/4 h-[520px] w-[520px] -translate-x-1/4 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.14),rgba(158,30,36,0.12)_48%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/4 h-[540px] w-[540px] -translate-x-1/4 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.16),rgba(198,40,40,0.22)_46%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-10 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(22,82,62,0.26),transparent_70%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
@@ -52,7 +56,7 @@ export function SantaMessage({ onActionClick }: SantaMessageProps) {
           </p>
 
           {/* Toggle tabs */}
-          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-white/18 bg-[#060B18]/88 p-1.5 backdrop-blur-md">
+          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-[#F5C76B]/28 bg-[#12080A]/86 p-1.5 backdrop-blur-md">
             <button
               type="button"
               onClick={() => {
@@ -97,9 +101,9 @@ export function SantaMessage({ onActionClick }: SantaMessageProps) {
               aria-hidden="true"
               className="pointer-events-none absolute -inset-4 rounded-[36px] bg-[radial-gradient(circle_at_50%_55%,rgba(245,199,107,0.2),transparent_68%)] blur-2xl"
             />
-            <div className="relative overflow-hidden rounded-[26px] border border-[#F5C76B]/42 bg-[#060B18] shadow-[0_32px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,244,214,0.16)]">
+            <div className="relative overflow-hidden rounded-[26px] border border-[#F5C76B]/45 bg-[#120709] shadow-[0_32px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,244,214,0.16)]">
               {viewMode === "video" ? (
-                <div className="relative aspect-video w-full bg-[#050810]">
+                <div className="relative aspect-video w-full bg-[#090506]">
                   <video
                     controls
                     playsInline
@@ -124,7 +128,7 @@ export function SantaMessage({ onActionClick }: SantaMessageProps) {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5C76B]/22 bg-[#050810]/94 px-5 py-3.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5C76B]/24 bg-[#18070B]/96 px-5 py-3.5 text-xs">
                 <span className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.12em] text-[#FFE5A0]">
                   <Sparkles className="h-3.5 w-3.5 text-[#F5C76B]" aria-hidden="true" />
                   {viewMode === "video" ? "14.5s HD Video · With Music" : "From Santa's Workshop"}

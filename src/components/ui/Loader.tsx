@@ -123,13 +123,13 @@ export function Loader({ visible, onComplete }: LoaderProps) {
           ref={containerRef}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#050810] px-6 py-20"
+          className="fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#06110D] px-6 py-20"
           aria-label="Opening Mystery Christmas Gift"
           role="dialog"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(245,199,107,0.14),rgba(104,27,43,0.12)_35%,rgba(5,8,16,0.98)_72%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(245,199,107,0.16),rgba(168,28,38,0.22)_38%,rgba(6,17,13,0.98)_74%)]"
           />
 
           {/* Christmas fairy lights garland (behind content) */}

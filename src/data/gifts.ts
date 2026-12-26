@@ -1,18 +1,18 @@
 import type { GiftData, GiftId } from "@/types";
 
 export const DEFAULT_BACKGROUND_THEME = {
-  sectionBackdrop: "linear-gradient(180deg, #050810 0%, #080D1A 52%, #060A15 100%)",
+  sectionBackdrop: "linear-gradient(180deg, #06110D 0%, #0C2119 52%, #07140F 100%)",
   stageGradient:
-    "radial-gradient(ellipse at 50% 62%, rgba(24,35,62,0.55), rgba(5,8,16,0.96) 72%)",
-  stageBorder: "rgba(245, 199, 107, 0.22)",
-  fogColor: "#060A16",
-  ambientColor: "#9BB6E6",
+    "radial-gradient(ellipse at 50% 60%, rgba(132,26,34,0.34), rgba(14,42,32,0.72) 48%, rgba(6,17,13,0.96) 80%)",
+  stageBorder: "rgba(245, 199, 107, 0.28)",
+  fogColor: "#081711",
+  ambientColor: "#C8DEC9",
   keyLightColor: "#FFE2AD",
-  rimLeftColor: "#681B2B",
-  rimRightColor: "#123B32",
+  rimLeftColor: "#B7202E",
+  rimRightColor: "#175C48",
   beamColor: "#F5C76B",
   fairyColor: "#F5C76B",
-  statusBorder: "rgba(245, 199, 107, 0.45)",
+  statusBorder: "rgba(245, 199, 107, 0.5)",
   statusText: "#FFE8B0",
 };
 

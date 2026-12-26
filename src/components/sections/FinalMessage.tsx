@@ -63,11 +63,11 @@ export function FinalMessage({ onBackToTop }: { onBackToTop?: () => void }) {
     <section
       id="finale"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#050810] via-[#070E1B] to-[#04060D] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#F5C76B]/18 bg-gradient-to-b from-[#06120D] via-[#0B2219] to-[#071510] py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/4 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.12),rgba(18,59,50,0.14)_45%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/4 h-[540px] w-[540px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,199,107,0.16),rgba(168,28,38,0.18)_45%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">

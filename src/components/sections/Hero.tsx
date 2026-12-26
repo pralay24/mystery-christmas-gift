@@ -36,16 +36,20 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#050810]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#06110D]"
     >
-      {/* Layered winter night sky background */}
+      {/* Layered evergreen pine & warm cranberry Christmas sky */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_60%_at_72%_46%,rgba(245,199,107,0.16),rgba(104,27,43,0.14)_36%,rgba(8,13,26,0.96)_76%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_62%_at_72%_46%,rgba(245,199,107,0.2),rgba(155,28,36,0.24)_38%,rgba(8,26,19,0.96)_76%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(18,59,50,0.22),transparent_42%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_20%,rgba(22,82,62,0.34),transparent_44%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(198,40,40,0.18),transparent_36%)]"
       />
 
       {/* Full-screen 3D Canvas layer (behind UI text, keeps pointer parallax active) */}
@@ -61,11 +65,11 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
       {/* Strong legibility gradient scrims so text always reads crisply over snow & lights */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#050810]/94 via-[#050810]/70 to-[#050810]/10 max-md:bg-gradient-to-t max-md:from-[#050810]/98 max-md:via-[#050810]/68 max-md:to-[#050810]/40"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#06110D]/95 via-[#081A13]/68 to-[#06110D]/10 max-md:bg-gradient-to-t max-md:from-[#06110D]/98 max-md:via-[#081A13]/68 max-md:to-[#06110D]/40"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-t from-[#050810] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-t from-[#06110D] to-transparent"
       />
 
       {/* Spacer keeping copy balanced under the fixed Navbar */}
@@ -120,7 +124,7 @@ export function Hero({ ready, onDiscoverClick, onMagicClick }: HeroProps) {
           type="button"
           onClick={() => scrollToSection("collection")}
           aria-label="Scroll to mystery gifts"
-          className="inline-flex cursor-pointer flex-col items-center gap-1 rounded-full border border-white/15 bg-[#050810]/72 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#E2E8F0] backdrop-blur-md transition-colors hover:border-[#F5C76B]/60 hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+          className="inline-flex cursor-pointer flex-col items-center gap-1 rounded-full border border-[#F5C76B]/24 bg-[#081913]/78 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#EFEAE0] backdrop-blur-md transition-colors hover:border-[#F5C76B]/60 hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
         >
           <span>Scroll</span>
           <ChevronDown className="h-4 w-4 text-[#FFE094]" aria-hidden="true" />

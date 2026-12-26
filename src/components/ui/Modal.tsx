@@ -54,7 +54,7 @@ export function Modal({
             animate="visible"
             exit="exit"
             onClick={onClose}
-            className="absolute inset-0 cursor-pointer bg-[#03050B]/76 backdrop-blur-md"
+            className="absolute inset-0 cursor-pointer bg-[#050E0A]/78 backdrop-blur-md"
           />
 
           <motion.div

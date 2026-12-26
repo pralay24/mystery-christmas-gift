@@ -529,15 +529,15 @@ export function WishWall({
   return (
     <section
       id="wishes"
-      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#060A15] via-[#081022] to-[#060A15] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#F5C76B]/18 bg-gradient-to-b from-[#07140F] via-[#0B2219] to-[#06120D] py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 right-0 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(18,59,50,0.28),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-1/4 right-0 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(24,94,72,0.34),transparent_70%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-0 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(104,27,43,0.22),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute bottom-10 left-0 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(168,28,38,0.28),transparent_70%)] blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -584,7 +584,7 @@ export function WishWall({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="relative overflow-hidden rounded-[30px] border border-[#F5C76B]/38 bg-gradient-to-b from-[#15120A]/96 via-[#090F20]/96 to-[#070B16]/98 p-1.5 shadow-[0_28px_78px_rgba(0,0,0,0.6),0_0_32px_rgba(245,199,107,0.08)] backdrop-blur-xl"
+              className="relative overflow-hidden rounded-[30px] border border-[#F5C76B]/42 bg-gradient-to-b from-[#2A0D13]/96 via-[#140B0C]/96 to-[#081711]/98 p-1.5 shadow-[0_28px_78px_rgba(0,0,0,0.6),0_0_32px_rgba(245,199,107,0.1)] backdrop-blur-xl"
             >
               <div className="rounded-[24px] border border-[#F5C76B]/18 p-5 pt-7 sm:p-7 sm:pt-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -791,7 +791,7 @@ export function WishWall({
             )}
 
             {/* Draped fairy-light pine garland across top of cards */}
-            <div className="relative overflow-hidden rounded-t-3xl border border-b-0 border-[#F5C76B]/22 bg-gradient-to-b from-[#0A171C]/80 to-transparent px-1 pt-2">
+            <div className="relative overflow-hidden rounded-t-3xl border border-b-0 border-[#F5C76B]/26 bg-gradient-to-b from-[#0E291F]/88 to-transparent px-1 pt-2">
               <GarlandHeader />
             </div>
 
@@ -813,7 +813,7 @@ export function WishWall({
             ) : wishes.length === 0 ? (
               <EmptyGarlandOrnaments />
             ) : (
-              <div className="relative -mt-2 grid grid-cols-1 items-start gap-6 rounded-b-3xl border border-t-0 border-[#F5C76B]/18 bg-gradient-to-b from-[#070D1C]/65 to-transparent px-4 pb-8 pt-1 sm:grid-cols-2 sm:px-5">
+              <div className="relative -mt-2 grid grid-cols-1 items-start gap-6 rounded-b-3xl border border-t-0 border-[#F5C76B]/22 bg-gradient-to-b from-[#091D15]/72 to-transparent px-4 pb-8 pt-1 sm:grid-cols-2 sm:px-5">
                 <AnimatePresence initial={false}>
                   {wishes.map((wish, idx) => (
                     <OrnamentWishCard

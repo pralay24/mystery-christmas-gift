@@ -21,15 +21,15 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium tracking-[0.02em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050810] disabled:pointer-events-none disabled:opacity-60 cursor-pointer active:scale-[0.98]";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium tracking-[0.02em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06110D] disabled:pointer-events-none disabled:opacity-60 cursor-pointer active:scale-[0.98]";
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      "bg-gradient-to-b from-[#FFE094] via-[#E5B85B] to-[#C8963E] text-[#140C02] shadow-[0_10px_30px_rgba(245,199,107,0.28),inset_0_1px_0_rgba(255,255,255,0.6)] hover:shadow-[0_14px_40px_rgba(245,199,107,0.42),inset_0_1px_0_rgba(255,255,255,0.75)] hover:brightness-105",
+      "bg-gradient-to-b from-[#FFE094] via-[#E5B85B] to-[#C8963E] text-[#140C02] shadow-[0_10px_30px_rgba(245,199,107,0.3),inset_0_1px_0_rgba(255,255,255,0.65)] hover:shadow-[0_14px_40px_rgba(245,199,107,0.46),inset_0_1px_0_rgba(255,255,255,0.78)] hover:brightness-105",
     secondary:
-      "border border-white/25 bg-[#090F1E]/78 text-[#F8FAFC] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#F5C76B]/70 hover:bg-[#111A32]/90 hover:text-[#FFF3D4]",
+      "border border-[#F5C76B]/38 bg-gradient-to-b from-[#6B1520]/82 to-[#3F0B12]/88 text-[#FFF8EB] backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,228,176,0.16)] hover:border-[#F5C76B]/75 hover:from-[#8A1A28]/92 hover:to-[#540E18]/94 hover:text-[#FFF3D4]",
     ghost:
-      "border border-white/15 bg-white/[0.05] text-[#E2E8F0] hover:border-[#F5C76B]/45 hover:bg-white/[0.1] hover:text-[#FFE9B8]",
+      "border border-[#F5C76B]/22 bg-[#0D231B]/72 text-[#EFEAE0] hover:border-[#F5C76B]/55 hover:bg-[#143528]/85 hover:text-[#FFE9B8]",
   };
 
   const sizes: Record<ButtonSize, string> = {

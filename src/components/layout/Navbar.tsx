@@ -55,8 +55,8 @@ export function Navbar({
       className={cn(
         "fixed top-0 left-0 right-0 z-40 transition-all duration-400",
         scrolled
-          ? "border-b border-white/12 bg-[#050810]/92 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl"
-          : "bg-gradient-to-b from-[#050810]/85 via-[#050810]/45 to-transparent py-4 sm:py-5"
+          ? "border-b border-[#F5C76B]/22 bg-[#071510]/94 py-3 shadow-[0_10px_36px_rgba(0,0,0,0.52)] backdrop-blur-xl"
+          : "bg-gradient-to-b from-[#071510]/88 via-[#071510]/45 to-transparent py-4 sm:py-5"
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
@@ -69,7 +69,7 @@ export function Navbar({
           }}
           className="text-safe-shadow group inline-flex shrink-0 items-center gap-2.5 rounded-full pr-2 text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5C76B]/60 bg-[#0A1020]/85 text-[#F5C76B] transition-all group-hover:bg-[#F5C76B]/22 group-hover:shadow-[0_0_20px_rgba(245,199,107,0.3)]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5C76B]/65 bg-gradient-to-br from-[#8B1A24] to-[#4A0D16] text-[#FFE29A] shadow-[0_0_18px_rgba(198,40,40,0.3)] transition-all group-hover:brightness-110 group-hover:shadow-[0_0_24px_rgba(245,199,107,0.35)]">
             <Gift className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="font-serif text-base font-medium tracking-tight sm:text-lg whitespace-nowrap">
@@ -80,14 +80,14 @@ export function Navbar({
         {/* Desktop Nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1 rounded-full border border-white/18 bg-[#060B18]/78 px-2 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.38)] backdrop-blur-xl"
+          className="hidden md:flex items-center gap-1 rounded-full border border-[#F5C76B]/24 bg-[#0B1E17]/84 px-2 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.42)] backdrop-blur-xl"
         >
           {NAV_ITEMS.map((item) => (
             <button
               key={item.target}
               type="button"
               onClick={() => handleLink(item.target)}
-              className="cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.06em] text-[#E2E8F0] uppercase transition-colors hover:bg-white/[0.12] hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] whitespace-nowrap"
+              className="cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.06em] text-[#F5F0E6] uppercase transition-colors hover:bg-[#9E1C28]/45 hover:text-[#FFE9B0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] whitespace-nowrap"
             >
               {item.label}
             </button>
@@ -96,7 +96,7 @@ export function Navbar({
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <div className="hidden lg:flex items-center gap-2 rounded-full border border-white/16 bg-[#060B18]/78 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] text-[#E2E8F0] uppercase backdrop-blur-xl">
+          <div className="hidden lg:flex items-center gap-2 rounded-full border border-[#F5C76B]/22 bg-[#0B1E17]/84 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] text-[#EDE6D8] uppercase backdrop-blur-xl">
             <span className="flex items-center gap-1" aria-hidden="true">
               {Array.from({ length: totalGifts }).map((_, i) => (
                 <span
@@ -123,7 +123,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/22 bg-[#060B18]/82 text-[#F8FAFC] backdrop-blur-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F5C76B]/30 bg-[#0B1E17]/86 text-[#FDFBF7] backdrop-blur-md md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -139,7 +139,7 @@ export function Navbar({
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22 }}
             aria-label="Mobile navigation"
-            className="mx-4 mt-3 overflow-hidden rounded-2xl border border-[#F5C76B]/35 bg-[#070C1B]/98 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl md:hidden"
+            className="mx-4 mt-3 overflow-hidden rounded-2xl border border-[#F5C76B]/38 bg-[#081913]/98 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.78)] backdrop-blur-2xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -147,13 +147,13 @@ export function Navbar({
                   key={item.target}
                   type="button"
                   onClick={() => handleLink(item.target)}
-                  className="w-full min-h-[44px] cursor-pointer rounded-xl px-4 py-2.5 text-left text-sm font-medium text-[#F1F5F9] transition-colors hover:bg-white/[0.1] hover:text-[#FFE5A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                  className="w-full min-h-[44px] cursor-pointer rounded-xl px-4 py-2.5 text-left text-sm font-medium text-[#F5F0E6] transition-colors hover:bg-[#9E1C28]/40 hover:text-[#FFE9B0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
                 >
                   {item.label}
                 </button>
               ))}
             </div>
-            <div className="mt-2 border-t border-white/12 px-4 pt-3 pb-1 text-xs font-medium text-[#CBD5E1]">
+            <div className="mt-2 border-t border-white/12 px-4 pt-3 pb-1 text-xs font-medium text-[#DFD8CA]">
               {openedCount} of {totalGifts} mystery gifts unwrapped
             </div>
           </motion.nav>

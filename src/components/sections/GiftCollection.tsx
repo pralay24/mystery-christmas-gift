@@ -23,7 +23,7 @@ const CollectionSceneCanvas = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-full w-full items-center justify-center px-4 text-center">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5C76B]/30 bg-[#050810]/85 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FFE5A0]">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5C76B]/30 bg-[#071610]/88 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FFE5A0]">
           <Sparkles className="h-4 w-4 animate-spin" aria-hidden="true" />
           Preparing your gifts...
         </div>
@@ -110,7 +110,7 @@ export function GiftCollection({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-[#060B18]/82 px-4 py-2 text-xs font-medium text-[#F1F5F9] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5C76B]/22 bg-[#0B1D16]/86 px-4 py-2 text-xs font-medium text-[#F5F0E6] backdrop-blur-md">
               <span className="flex items-center gap-1.5" aria-hidden="true">
                 {MYSTERY_GIFTS.map((g) => (
                   <span
@@ -139,7 +139,7 @@ export function GiftCollection({
                 type="button"
                 disabled={Boolean(openingGiftId)}
                 onClick={onResetCamera}
-                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/55 bg-[#0C1322]/90 px-4 py-2 text-xs font-medium text-[#FFE8B0] transition-colors hover:bg-[#162138] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/55 bg-[#2A0E12]/90 px-4 py-2 text-xs font-medium text-[#FFE8B0] transition-colors hover:bg-[#3F141A] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
               >
                 <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                 Wide View
@@ -150,7 +150,7 @@ export function GiftCollection({
               <button
                 type="button"
                 onClick={onResetAllGifts}
-                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-[#0A1020]/88 px-4 py-2 text-xs font-medium text-[#F1F5F9] transition-colors hover:border-[#F5C76B]/60 hover:text-[#FFE9B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#F5C76B]/28 bg-[#0B1D16]/90 px-4 py-2 text-xs font-medium text-[#F5F0E6] transition-colors hover:border-[#F5C76B]/60 hover:text-[#FFE9B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Re-wrap All
@@ -196,7 +196,7 @@ export function GiftCollection({
           </div>
 
           {/* Dedicated opaque footer strip below the WebGL viewport — ZERO overlap with 3D gifts! */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 bg-[#050810]/92 px-4 py-3 text-xs backdrop-blur-md sm:px-6">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-[#F5C76B]/18 bg-[#06130E]/94 px-4 py-3 text-xs backdrop-blur-md sm:px-6">
             <span className="font-medium text-[#F1F5F9]">
               {activeHintGift
                 ? `Gift ${activeHintGift.number}: ${activeHintGift.title}`

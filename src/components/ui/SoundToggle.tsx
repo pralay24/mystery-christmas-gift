@@ -24,8 +24,8 @@ export function SoundToggle({ enabled, onToggle, className }: SoundToggleProps) 
       className={cn(
         "group relative inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium tracking-wide backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C76B] cursor-pointer",
         enabled
-          ? "border-[#F5C76B]/65 bg-[#1B1508]/88 text-[#FFF0C2] shadow-[0_0_20px_rgba(245,199,107,0.2)]"
-          : "border-white/22 bg-[#060B18]/82 text-[#F1F5F9] hover:border-[#F5C76B]/55 hover:text-[#FFE9B3]",
+          ? "border-[#F5C76B]/68 bg-[#2D0E12]/90 text-[#FFF0C2] shadow-[0_0_20px_rgba(245,199,107,0.22)]"
+          : "border-[#F5C76B]/22 bg-[#0B1E17]/84 text-[#F5F0E6] hover:border-[#F5C76B]/55 hover:text-[#FFE9B3]",
         className
       )}
     >

@@ -145,9 +145,9 @@ function HeroSceneInner({
 
   return (
     <>
-      <fog attach="fog" args={["#060B18", 9, 24]} />
-      <ambientLight intensity={0.34} color="#8BA8E2" />
-      <directionalLight position={[-5, 6, 4]} intensity={1.1} color="#B8CCF5" />
+      <fog attach="fog" args={["#071711", 9, 24]} />
+      <ambientLight intensity={0.36} color="#B7E0C9" />
+      <directionalLight position={[-5, 6, 4]} intensity={1.1} color="#FFE4C2" />
       <spotLight
         position={[offsetX + 1.5, 7.5, 5]}
         angle={0.44}

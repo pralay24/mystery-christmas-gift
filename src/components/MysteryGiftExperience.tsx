@@ -279,7 +279,7 @@ export function MysteryGiftExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-[#050810] text-[#F8FAFC]">
+      <div className="relative min-h-screen overflow-x-clip bg-[#06110D] text-[#FDFBF7]">
         <Loader visible={showIntro} onComplete={handleIntroComplete} />
 
         <SnowfallOverlay

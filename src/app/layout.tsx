@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050810",
+  themeColor: "#06110D",
   width: "device-width",
   initialScale: 1,
 };
@@ -68,7 +68,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}
     >
-      <body className="bg-[#050810] font-sans text-[#F8FAFC] antialiased selection:bg-[#F5C76B]/30 selection:text-[#FFF2CC]">
+      <body className="bg-[#06110D] font-sans text-[#FDFBF7] antialiased selection:bg-[#C62828]/40 selection:text-[#FFF3D1]">
         {children}
       </body>
     </html>
