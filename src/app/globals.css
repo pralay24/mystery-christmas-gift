@@ -70,6 +70,22 @@
   animation-iteration-count: infinite;
 }
 
+@keyframes garlandTwinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+.wish-garland-bulb {
+  animation: garlandTwinkle 3.4s ease-in-out infinite;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -88,7 +104,8 @@
   html {
     scroll-behavior: auto;
   }
-  .intro-snow-flake {
+  .intro-snow-flake,
+  .wish-garland-bulb {
     animation: none !important;
   }
 }

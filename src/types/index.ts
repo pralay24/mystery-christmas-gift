@@ -137,6 +137,7 @@ export interface WishItem {
   hearts: number;
   heartedByMe?: boolean;
   canDelete?: boolean;
+  isSample?: boolean;
   tone: "gold" | "ruby" | "emerald" | "midnight";
 }
 

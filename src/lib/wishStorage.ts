@@ -1,4 +1,5 @@
 import type { WishItem } from "@/types";
+import { FEATURED_WISHES } from "@/data/featuredWishes";
 import {
   WISH_MESSAGE_MAX,
   WISH_NAME_MAX,
@@ -19,6 +20,8 @@ export {
 
 const HEARTED_KEY = "mystery-christmas-gift:hearted:v1";
 const TOKENS_KEY = "mystery-christmas-gift:wish-tokens:v1";
+const LOCAL_WISHES_KEY = "mystery-christmas-gift:local-wishes:v1";
+const TONES: WishItem["tone"][] = ["gold", "ruby", "emerald", "midnight"];
 
 function readHeartedSet(): Set<string> {
   if (typeof window === "undefined") return new Set();
@@ -64,68 +67,168 @@ function writeTokenMap(map: Record<string, string>): void {
   }
 }
 
+function readLocalWishes(): WishItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_WISHES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as WishItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalWishes(items: WishItem[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore quota errors
+  }
+}
+
 function decorate(wish: WishItem): WishItem {
   const hearted = readHeartedSet();
   const tokens = readTokenMap();
+  const isLocal = wish.id.startsWith("local-");
   return {
     ...wish,
     heartedByMe: hearted.has(wish.id),
-    canDelete: Boolean(tokens[wish.id]),
+    canDelete: isLocal || Boolean(tokens[wish.id]),
   };
+}
+
+export function getFeaturedWishes(): WishItem[] {
+  const hearted = readHeartedSet();
+  return FEATURED_WISHES.map((wish) => {
+    const liked = hearted.has(wish.id);
+    return {
+      ...wish,
+      hearts: wish.hearts + (liked ? 1 : 0),
+      heartedByMe: liked,
+      canDelete: false,
+    };
+  });
+}
+
+export interface WishListResult {
+  wishes: WishItem[];
+  mode: "live" | "offline";
 }
 
 /**
  * Shared wish repository backed by Next.js API routes + Neon Postgres.
- * Tracks only personal heart toggles and author delete tokens locally.
+ * Gracefully falls back to browser localStorage when the database is unreachable
+ * so new ornament wish cards can still be added and previewed.
  */
 export const wishRepository = {
-  async list(): Promise<WishItem[]> {
-    const res = await fetch("/api/wishes", { cache: "no-store" });
-    if (!res.ok) {
-      const data = (await res.json().catch(() => null)) as { error?: string } | null;
-      throw new Error(data?.error || "Unable to load wishes.");
+  async list(): Promise<WishListResult> {
+    try {
+      const res = await fetch("/api/wishes", { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error("Database unavailable");
+      }
+      const data = (await res.json()) as { wishes: WishItem[] };
+      return {
+        wishes: (data.wishes || []).map(decorate),
+        mode: "live",
+      };
+    } catch {
+      const locals = readLocalWishes().map(decorate);
+      return {
+        wishes: [...locals, ...getFeaturedWishes()],
+        mode: "offline",
+      };
     }
-    const data = (await res.json()) as { wishes: WishItem[] };
-    return (data.wishes || []).map(decorate);
   },
 
-  async create(input: CreateWishInput): Promise<WishItem> {
+  async create(
+    input: CreateWishInput,
+    preferOffline = false
+  ): Promise<{ wish: WishItem; mode: "live" | "offline" }> {
     const errors = validateWishInput(input);
     if (errors.name || errors.message) {
       throw new Error(errors.name || errors.message || "Invalid wish");
     }
 
-    const res = await fetch("/api/wishes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: input.name.trim(),
-        message: input.message.trim(),
-      }),
-    });
+    if (!preferOffline) {
+      try {
+        const res = await fetch("/api/wishes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: input.name.trim(),
+            message: input.message.trim(),
+          }),
+        });
 
-    const data = (await res.json().catch(() => null)) as {
-      wish?: WishItem;
-      deleteToken?: string;
-      error?: string;
-    } | null;
+        const data = (await res.json().catch(() => null)) as {
+          wish?: WishItem;
+          deleteToken?: string;
+          error?: string;
+        } | null;
 
-    if (!res.ok || !data?.wish) {
-      throw new Error(data?.error || "Could not save your wish.");
+        if (res.status === 400) {
+          throw new Error(data?.error || "Please check your wish.");
+        }
+
+        if (res.ok && data?.wish) {
+          if (data.deleteToken) {
+            const tokens = readTokenMap();
+            tokens[data.wish.id] = data.deleteToken;
+            writeTokenMap(tokens);
+          }
+          return { wish: decorate(data.wish), mode: "live" };
+        }
+      } catch (err) {
+        if (err instanceof Error && err.message !== "Failed to fetch" && !err.message.includes("save")) {
+          // Validation error (400) should surface directly rather than silently falling back
+          if (err.message.includes("characters") || err.message.includes("share your name") || err.message.includes("Check your wish") || err.message.includes("little Christmas wish")) {
+            throw err;
+          }
+        }
+      }
     }
 
-    if (data.deleteToken) {
-      const tokens = readTokenMap();
-      tokens[data.wish.id] = data.deleteToken;
-      writeTokenMap(tokens);
-    }
-
-    return decorate(data.wish);
+    const locals = readLocalWishes();
+    const newWish: WishItem = {
+      id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name: input.name.trim(),
+      message: input.message.trim(),
+      tone: TONES[(locals.length + FEATURED_WISHES.length) % TONES.length],
+      hearts: 0,
+      createdAt: new Date().toISOString(),
+    };
+    writeLocalWishes([newWish, ...locals]);
+    return { wish: decorate(newWish), mode: "offline" };
   },
 
-  async toggleHeart(id: string): Promise<{ id: string; hearts: number; heartedByMe: boolean }> {
+  async toggleHeart(
+    id: string,
+    currentHearts: number
+  ): Promise<{ id: string; hearts: number; heartedByMe: boolean }> {
     const hearted = readHeartedSet();
     const currentlyHearted = hearted.has(id);
+
+    // Sample & offline wishes toggle instantaneously in browser storage
+    if (id.startsWith("featured-") || id.startsWith("local-")) {
+      const nextLiked = !currentlyHearted;
+      const nextHearts = Math.max(0, currentHearts + (nextLiked ? 1 : -1));
+      if (nextLiked) hearted.add(id);
+      else hearted.delete(id);
+      writeHeartedSet(hearted);
+
+      if (id.startsWith("local-")) {
+        const updatedLocals = readLocalWishes().map((w) =>
+          w.id === id ? { ...w, hearts: nextHearts } : w
+        );
+        writeLocalWishes(updatedLocals);
+      }
+
+      return { id, hearts: nextHearts, heartedByMe: nextLiked };
+    }
+
     const action = currentlyHearted ? "unlike" : "like";
 
     const res = await fetch(`/api/wishes/${encodeURIComponent(id)}/heart`, {
@@ -156,6 +259,14 @@ export const wishRepository = {
   },
 
   async remove(id: string): Promise<void> {
+    if (id.startsWith("local-")) {
+      const locals = readLocalWishes().filter((w) => w.id !== id);
+      writeLocalWishes(locals);
+      const hearted = readHeartedSet();
+      if (hearted.delete(id)) writeHeartedSet(hearted);
+      return;
+    }
+
     const tokens = readTokenMap();
     const token = tokens[id];
     if (!token) {
